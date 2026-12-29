@@ -2,13 +2,13 @@
 
 Practice questions and study guides for five certification exams. Download or clone the repository and open `index.html` in a browser. Nothing needs installing, and progress is saved in your browser.
 
-| Exam | Folder | Contents |
+| Exam | Quiz | Contents |
 |---|---|---|
-| AI-103: Developing AI Apps and Agents on Azure | [AI-103](AI-103) | Study guide, labs, 295 questions, 2 mock exams |
-| AI-300: Operationalizing ML and Generative AI Solutions | [AI-300](AI-300) | Study guide, labs, 295 questions, 2 mock exams |
-| AZ-104: Microsoft Azure Administrator | [AZ-104](AZ-104) | 177 questions, diagrams, printable guide |
-| AZ-305: Designing Azure Infrastructure Solutions | [AZ-305](AZ-305) | 166 questions, diagrams, printable guide |
-| AIGP: AI Governance Professional (IAPP) | [AIGP](AIGP) | 176 questions, diagrams, printable guide |
+| AI-103: Developing AI Apps and Agents on Azure | [Quiz](AI-103_interactive.html) | Study guide, labs, 295 questions, 2 mock exams |
+| AI-300: Operationalizing ML and Generative AI Solutions | [Quiz](AI-300_interactive.html) | Study guide, labs, 295 questions, 2 mock exams |
+| AZ-104: Microsoft Azure Administrator | [Quiz](AZ-104_interactive.html) | 177 questions, diagrams, printable guide |
+| AZ-305: Designing Azure Infrastructure Solutions | [Quiz](AZ-305_interactive.html) | 166 questions, diagrams, printable guide |
+| AIGP: AI Governance Professional (IAPP) | [Quiz](AIGP_interactive.html) | 176 questions, diagrams, printable guide |
 
 ## Please note
 

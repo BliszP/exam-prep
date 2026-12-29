@@ -1,0 +1,530 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI-300 Study Guide</title><style>
+:root{--bg:#fff;--fg:#1b1f24;--mut:#5b6673;--line:#d9dee4;--soft:#f4f6f8;--acc:#0b5cad;--ok:#1a7f37;--no:#b42318}
+@media(prefers-color-scheme:dark){:root{--bg:#14171b;--fg:#e6e9ed;--mut:#9aa5b1;--line:#333a43;--soft:#1d2229;--acc:#6cb2ff;--ok:#56d364;--no:#ff7b72}}
+*{box-sizing:border-box}body{font:16px/1.55 system-ui,Segoe UI,sans-serif;background:var(--bg);color:var(--fg);max-width:860px;margin:auto;padding:20px;overflow-wrap:break-word}
+h1,h2,h3{line-height:1.25}h2{margin-top:2.2em;border-bottom:2px solid var(--line);padding-bottom:6px}a{color:var(--acc)}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.92em;display:block;overflow-x:auto}td,th{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--soft)}
+pre{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:12px;overflow-x:auto;font-size:13px}code{font-family:Consolas,monospace}
+.bul{color:var(--mut);font-style:italic;margin-top:-6px}.none{color:var(--no);font-weight:600}.shallow{color:#b7791f;font-weight:600}.ok{color:var(--ok)}
+button{font:inherit;padding:8px 14px;margin:4px 4px 4px 0;border:1px solid var(--line);border-radius:6px;background:var(--soft);color:var(--fg);cursor:pointer}
+button.primary{background:var(--acc);color:#fff;border-color:var(--acc)}select{font:inherit;padding:6px;background:var(--soft);color:var(--fg);border:1px solid var(--line);border-radius:6px;max-width:100%}
+.opt{display:block;border:1px solid var(--line);border-radius:6px;padding:9px 12px;margin:6px 0;cursor:pointer}.right{border-color:var(--ok);border-width:2px}.wrong{border-color:var(--no);border-width:2px}
+.reason{margin:6px 0 0 24px;font-size:.92em;color:var(--mut)}summary{cursor:pointer}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}.row span{flex:1;min-width:180px}.row select{min-width:0;max-width:100%}.box{background:var(--soft);border-radius:8px;padding:12px 16px;margin:12px 0}
+@media print{.nav{display:none}body{max-width:none;font-size:10.5pt;padding:0}pre{white-space:pre-wrap}table{display:table}h2{break-after:avoid}pre,tr{break-inside:avoid}.domain{break-before:page}}
+</style></head><body><p class="nav"><a href="index.html">&larr; All exams</a> &middot; <a href="AI-300_interactive.html">Quiz</a></p><h1>AI-300: Operationalizing Machine Learning and Generative AI Solutions</h1><p>Study guide built on Microsoft's AI-300 study guide (page updated 30 November 2026). Facts checked against Microsoft Learn on 29 December 2026 where available. Independent material, not Microsoft content, and no guarantee of passing.</p><h2>How to use this</h2><ol><li>Take Microsoft's free <a href="https://aka.ms/AI300-PA">practice assessment</a> first to find weak areas.</li><li>Study one chapter group, then practise those bullets in the quiz.</li><li>Do the labs. Type the commands, YAML and code; do not only read them.</li><li>Take Mock 1 when all chapters are done. Review every miss.</li><li>A week later take Mock 2. Treat 80% or more in every domain as your own readiness bar (the real pass mark is 700 of 1000, which is not a percentage).</li></ol><p><b>What was checked:</b> On 29 December 2026 the Python samples were checked against Microsoft's current packages (azure-ai-ml 1.36, azure-ai-projects 2.12, mlflow 3.19), the Azure ML YAML samples were loaded with Microsoft's own schema checks, and the Bicep templates were compiled with Bicep 0.50. The Azure CLI commands, the GitHub workflows and the log query were <b>not</b> validated by a tool, and nothing has been run against a live Azure account.</p><p><b>Written from general knowledge, not checked against current documentation:</b> compute instance behaviour, the Git chapter, the federated credential subject format, retrieval metric definitions, A/B testing practice, and the details of the AI Red Teaming Agent and synthetic data generation.</p><h2>Things that changed recently</h2><p>An exam item may still use an older name.</p><ul><li>"Azure AI User/Owner" roles are now "Foundry User/Owner".</li><li>Azure ML SDK v1 (azureml-core) is out of support since 30 June 2026. Use SDK v2 (azure-ai-ml) and CLI v2.</li><li>Data Lake Storage Gen1 datastores and the NC, NCv2, NCv3, ND and NV virtual machine series are retired.</li><li>The workspace identity no longer approves private endpoints by itself; it needs the network connection approver role.</li><li>The older dataset drift feature and its event are replaced by model monitoring.</li></ul><h2>Coverage map</h2><p>Every official bullet, its weak point in the old bundle, and what covers it now. The old status is an editorial judgement.</p><table><tr><th>Bullet</th><th>Old bank</th><th>Old gap</th><th>Practice</th><th>Mock</th></tr><tr><td><a href="#c1.1.1">1.1.1</a> Create and manage a workspace</td><td class="none">none</td><td>No workspace creation or its dependent resources</td><td>3</td><td>2</td></tr><tr><td><a href="#c1.1.2">1.1.2</a> Create and manage datastores</td><td class="shallow">shallow</td><td>One concept question; no datastore types or credential choice</td><td>3</td><td>1</td></tr><tr><td><a href="#c1.1.3">1.1.3</a> Create and manage compute targets</td><td class="shallow">shallow</td><td>Only cluster minimum nodes; no serverless, instance or Kubernetes choice</td><td>3</td><td>2</td></tr><tr><td><a href="#c1.1.4">1.1.4</a> Configure identity and access management for workspaces</td><td class="shallow">shallow</td><td>Generic RBAC; no built-in roles, identities or data access</td><td>3</td><td>2</td></tr><tr><td><a href="#c1.2.1">1.2.1</a> Create and manage data assets</td><td class="shallow">shallow</td><td>No uri_file, uri_folder or MLTable choice and no definitions</td><td>3</td><td>1</td></tr><tr><td><a href="#c1.2.2">1.2.2</a> Create and manage environments</td><td class="shallow">shallow</td><td>Concept only; no conda or image definition</td><td>3</td><td>1</td></tr><tr><td><a href="#c1.2.3">1.2.3</a> Create and manage components</td><td class="shallow">shallow</td><td>Concept only; no component definition</td><td>3</td><td>1</td></tr><tr><td><a href="#c1.2.4">1.2.4</a> Share assets across workspaces by using registries</td><td class="ok">ok</td><td>Registry concept covered; no commands or promotion steps</td><td>3</td><td>2</td></tr><tr><td><a href="#c1.3.1">1.3.1</a> Configure GitHub integration with Machine Learning to enable secure access</td><td class="ok">ok</td><td>OIDC concept covered; no workflow file or federated credential</td><td>3</td><td>3</td></tr><tr><td><a href="#c1.3.2">1.3.2</a> Deploy Machine Learning workspaces and resources by using Bicep and Azure CLI</td><td class="shallow">shallow</td><td>Bicep and CLI only named; no template or command</td><td>3</td><td>2</td></tr><tr><td><a href="#c1.3.3">1.3.3</a> Automate resource provisioning by using GitHub Actions workflows</td><td class="shallow">shallow</td><td>No workflow YAML</td><td>3</td><td>1</td></tr><tr><td><a href="#c1.3.4">1.3.4</a> Restrict network access to Machine Learning workspaces</td><td class="shallow">shallow</td><td>Private endpoint only; no managed virtual network isolation modes</td><td>3</td><td>1</td></tr><tr><td><a href="#c1.3.5">1.3.5</a> Manage source control for machine learning projects by using Git</td><td class="shallow">shallow</td><td>One Git question; no branching or what to keep out</td><td>3</td><td>1</td></tr><tr><td><a href="#c2.1.1">2.1.1</a> Configure experiment tracking with MLflow</td><td class="shallow">shallow</td><td>No MLflow code at all</td><td>3</td><td>1</td></tr><tr><td><a href="#c2.1.2">2.1.2</a> Use automated machine learning to explore optimal models</td><td class="shallow">shallow</td><td>No task types, limits or featurisation</td><td>3</td><td>1</td></tr><tr><td><a href="#c2.1.3">2.1.3</a> Use notebooks for experimentation and exploration</td><td class="shallow">shallow</td><td>One definition question</td><td>3</td><td>1</td></tr><tr><td><a href="#c2.1.4">2.1.4</a> Automate hyperparameter tuning</td><td class="shallow">shallow</td><td>Names a policy; no sweep definition, sampling or limits</td><td>3</td><td>3</td></tr><tr><td><a href="#c2.1.5">2.1.5</a> Run model training scripts</td><td class="none">none</td><td>No command job, input or output syntax</td><td>3</td><td>3</td></tr><tr><td><a href="#c2.1.6">2.1.6</a> Manage distributed training for large and deep learning models</td><td class="shallow">shallow</td><td>No distribution settings or process counts</td><td>3</td><td>1</td></tr><tr><td><a href="#c2.1.7">2.1.7</a> Implement training pipelines</td><td class="shallow">shallow</td><td>Concept only; no pipeline definition or caching</td><td>3</td><td>3</td></tr><tr><td><a href="#c2.1.8">2.1.8</a> Compare model performance across jobs</td><td class="shallow">shallow</td><td>No primary metric or comparison method</td><td>3</td><td>2</td></tr><tr><td><a href="#c2.2.1">2.2.1</a> Package a feature retrieval specification with the model artifact</td><td class="shallow">shallow</td><td>One question; no specification file or call</td><td>3</td><td>1</td></tr><tr><td><a href="#c2.2.2">2.2.2</a> Register an MLflow model</td><td class="shallow">shallow</td><td>No MLmodel file, signature or registration code</td><td>3</td><td>3</td></tr><tr><td><a href="#c2.2.3">2.2.3</a> Evaluate a model by using responsible AI principles</td><td class="shallow">shallow</td><td>No dashboard components</td><td>3</td><td>2</td></tr><tr><td><a href="#c2.2.4">2.2.4</a> Manage model lifecycle, including archiving models</td><td class="ok">ok</td><td>Archiving repeated; no commands or stages</td><td>3</td><td>1</td></tr><tr><td><a href="#c2.3.1">2.3.1</a> Deploy models as real-time or batch endpoints with managed inference options</td><td class="shallow">shallow</td><td>No endpoint or deployment definition, scoring script or batch settings</td><td>3</td><td>3</td></tr><tr><td><a href="#c2.3.2">2.3.2</a> Test and troubleshoot model endpoints</td><td class="shallow">shallow</td><td>One question; no logs command or local test</td><td>3</td><td>2</td></tr><tr><td><a href="#c2.3.3">2.3.3</a> Implement progressive rollout and safe rollback strategies</td><td class="ok">ok</td><td>Weighted traffic repeated; no mirroring or commands</td><td>3</td><td>3</td></tr><tr><td><a href="#c2.4.1">2.4.1</a> Detect and analyze data drift</td><td class="ok">ok</td><td>Concept repeated; no signals, metrics or data collection setup</td><td>3</td><td>2</td></tr><tr><td><a href="#c2.4.2">2.4.2</a> Monitor performance metrics of models deployed to production</td><td class="shallow">shallow</td><td>No model performance signal or ground truth join</td><td>3</td><td>2</td></tr><tr><td><a href="#c2.4.3">2.4.3</a> Configure retraining or alert triggers when thresholds are exceeded</td><td class="shallow">shallow</td><td>Concept only; no alert to pipeline wiring</td><td>3</td><td>2</td></tr><tr><td><a href="#c3.1.1">3.1.1</a> Create and configure Foundry resources and project environments</td><td class="shallow">shallow</td><td>Projects only; no resource and project model or commands</td><td>3</td><td>2</td></tr><tr><td><a href="#c3.1.2">3.1.2</a> Configure identity and access management with managed identities and role-based access control (RBAC)</td><td class="shallow">shallow</td><td>No Foundry roles</td><td>3</td><td>3</td></tr><tr><td><a href="#c3.1.3">3.1.3</a> Implement network security and private networking configurations</td><td class="shallow">shallow</td><td>Private endpoint only; no DNS or outbound rules</td><td>3</td><td>3</td></tr><tr><td><a href="#c3.1.4">3.1.4</a> Deploy infrastructure using Bicep templates and Azure CLI</td><td class="shallow">shallow</td><td>No template or command</td><td>3</td><td>3</td></tr><tr><td><a href="#c3.2.1">3.2.1</a> Deploy foundation models by using serverless API endpoints and managed compute options</td><td class="ok">ok</td><td>Serverless against managed compute only; no deployment types</td><td>3</td><td>3</td></tr><tr><td><a href="#c3.2.2">3.2.2</a> Select appropriate models for specific use cases</td><td class="shallow">shallow</td><td>Generic selection advice</td><td>3</td><td>3</td></tr><tr><td><a href="#c3.2.3">3.2.3</a> Implement model versioning and production deployment strategies</td><td class="shallow">shallow</td><td>No version upgrade policies or retirement handling</td><td>3</td><td>2</td></tr><tr><td><a href="#c3.2.4">3.2.4</a> Configure provisioned throughput units for high-volume workloads</td><td class="shallow">shallow</td><td>Repeated concept; no sizing, utilisation or spillover</td><td>3</td><td>3</td></tr><tr><td><a href="#c3.3.1">3.3.1</a> Design and develop prompts</td><td class="none">none</td><td>No prompt design question</td><td>3</td><td>2</td></tr><tr><td><a href="#c3.3.2">3.3.2</a> Create prompt variants and compare performance across different prompts</td><td class="shallow">shallow</td><td>No variant comparison method</td><td>3</td><td>2</td></tr><tr><td><a href="#c3.3.3">3.3.3</a> Implement version control for prompts by using Git repositories</td><td class="shallow">shallow</td><td>Repeated concept; no file or workflow</td><td>3</td><td>2</td></tr><tr><td><a href="#c4.1.1">4.1.1</a> Create test datasets and data mapping for comprehensive model evaluation</td><td class="none">none</td><td>No file format or column mapping</td><td>3</td><td>2</td></tr><tr><td><a href="#c4.1.2">4.1.2</a> Implement AI quality metrics, including groundedness, relevance, coherence, and fluency</td><td class="shallow">shallow</td><td>Definitions only; no inputs or scales</td><td>3</td><td>3</td></tr><tr><td><a href="#c4.1.3">4.1.3</a> Configure risk and safety evaluations for harmful content detection</td><td class="shallow">shallow</td><td>No evaluator names or red teaming detail</td><td>3</td><td>2</td></tr><tr><td><a href="#c4.1.4">4.1.4</a> Set up automated evaluation workflows by using built-in and custom evaluation metrics</td><td class="shallow">shallow</td><td>No workflow, custom evaluator or gate</td><td>3</td><td>2</td></tr><tr><td><a href="#c4.2.1">4.2.1</a> Examine continuous monitoring in Foundry</td><td class="shallow">shallow</td><td>One general question</td><td>3</td><td>3</td></tr><tr><td><a href="#c4.2.2">4.2.2</a> Monitor performance metrics, including latency, throughput, and response times</td><td class="shallow">shallow</td><td>Names metrics; no percentiles or where to read them</td><td>3</td><td>2</td></tr><tr><td><a href="#c4.2.3">4.2.3</a> Track and optimize cost metrics, including token consumption and resource usage</td><td class="shallow">shallow</td><td>No calculation or reduction method beyond caching</td><td>3</td><td>3</td></tr><tr><td><a href="#c4.2.4">4.2.4</a> Configure detailed logging, tracing, and debugging capabilities for production troubleshooting</td><td class="shallow">shallow</td><td>Concept only; no instrumentation code or queries</td><td>3</td><td>2</td></tr><tr><td><a href="#c5.1.1">5.1.1</a> Optimize retrieval performance by tuning similarity thresholds, chunk sizes, and retrieval strategies</td><td class="ok">ok</td><td>Repeated concept; no parameter values or retrieval metrics</td><td>3</td><td>2</td></tr><tr><td><a href="#c5.1.2">5.1.2</a> Select and fine-tune embedding models for domain-specific use cases and accuracy improvements</td><td class="shallow">shallow</td><td>No dimensions, reindexing or fine-tuning data shape</td><td>3</td><td>2</td></tr><tr><td><a href="#c5.1.3">5.1.3</a> Implement and optimize hybrid search approaches combining semantic and keyword-based retrieval</td><td class="ok">ok</td><td>Concept repeated; no query code or fusion</td><td>3</td><td>3</td></tr><tr><td><a href="#c5.1.4">5.1.4</a> Evaluate and improve RAG system performance by using relevance metrics and A/B testing frameworks</td><td class="shallow">shallow</td><td>No retrieval metrics or experiment design</td><td>3</td><td>3</td></tr><tr><td><a href="#c5.2.1">5.2.1</a> Design and implement advanced fine-tuning methods</td><td class="none">none</td><td>Never names supervised, preference or reinforcement fine-tuning</td><td>3</td><td>2</td></tr><tr><td><a href="#c5.2.2">5.2.2</a> Create and manage synthetic data for fine-tuning</td><td class="shallow">shallow</td><td>No data format, generation or filtering steps</td><td>3</td><td>2</td></tr><tr><td><a href="#c5.2.3">5.2.3</a> Monitor and optimize fine-tuned model performance</td><td class="shallow">shallow</td><td>No training metrics or checkpoints</td><td>3</td><td>2</td></tr><tr><td><a href="#c5.2.4">5.2.4</a> Manage a fine-tuned model from development through production deployment</td><td class="shallow">shallow</td><td>Generic lifecycle advice; no deployment type or inactivity rule</td><td>3</td><td>2</td></tr></table><h1 class="domain">Domain 1: Design and implement an MLOps infrastructure (15-20%)</h1><h2>1.1 Create and manage resources in a Machine Learning workspace</h2><h3 id="c1.1.1">1.1.1</h3><p class="bul">Create and manage a workspace</p><p>A <b>workspace</b> is the top-level container for jobs, models, data assets, compute and endpoints. It depends on four Azure resources:</p><table><tr><th>Resource</th><th>What the workspace keeps there</th></tr><tr><td>Storage account</td><td>Code snapshots, logs, outputs, the default datastores</td></tr><tr><td>Key Vault</td><td>Datastore credentials and other secrets</td></tr><tr><td>Application Insights</td><td>Endpoint telemetry</td></tr><tr><td>Container Registry</td><td>Built environment images (can be created when first needed)</td></tr></table><pre><code>az extension add -n ml
+az group create -n rg-ml -l swedencentral
+az ml workspace create --name ws-fraud --resource-group rg-ml
+az configure --defaults group=rg-ml workspace=ws-fraud</code></pre><pre><code>from azure.ai.ml import MLClient
+from azure.identity import DefaultAzureCredential
+
+ml_client = MLClient(DefaultAzureCredential(), subscription_id=&quot;&lt;sub&gt;&quot;,
+                     resource_group_name=&quot;rg-ml&quot;, workspace_name=&quot;ws-fraud&quot;)</code></pre><p><b>Traps:</b> a <i>hub</i> or a <i>registry</i> is not a workspace. <code>MLClient</code> with a workspace name manages workspace assets; the same class with <code>registry_name</code> manages registry assets.</p><h3 id="c1.1.2">1.1.2</h3><p class="bul">Create and manage datastores</p><p>A <b>datastore</b> is a saved connection to storage. It copies no data.</p><table><tr><th>Type</th><th>Use</th></tr><tr><td><code>azure_blob</code></td><td>Blob containers</td></tr><tr><td><code>azure_data_lake_gen2</code></td><td>Hierarchical data lake</td></tr><tr><td><code>azure_file</code></td><td>File shares</td></tr><tr><td><code>one_lake</code> (preview)</td><td>Microsoft Fabric OneLake</td></tr></table><p>Azure Data Lake Gen1 datastores are retired.</p><pre><code>$schema: https://azuremlschemas.azureedge.net/latest/azureBlob.schema.json
+name: claims_blob
+type: azure_blob
+account_name: contosoclaims
+container_name: training</code></pre><pre><code>az ml datastore create --file datastore.yml</code></pre><p><b>The credential choice is the exam point.</b> Omit <code>credentials</code> for <b>identity-based access</b>: the user's or the compute's identity is used, so that identity needs a storage data role such as <i>Storage Blob Data Reader</i>. Supplying <code>account_key</code>, <code>sas_token</code> or a service principal stores a secret in Key Vault.</p><h3 id="c1.1.3">1.1.3</h3><p class="bul">Create and manage compute targets</p><table><tr><th>Compute</th><th>Choose it for</th></tr><tr><td><b>Compute instance</b></td><td>One person's interactive development box</td></tr><tr><td><b>Compute cluster</b></td><td>Jobs that need a defined, autoscaling pool</td></tr><tr><td><b>Serverless compute</b></td><td>Jobs with no cluster to manage; omit <code>compute</code> in the job</td></tr><tr><td><b>Attached Kubernetes</b></td><td>Reusing an AKS or Arc cluster you already run</td></tr><tr><td><b>Managed online endpoint</b></td><td>Serving, not training</td></tr></table><pre><code>$schema: https://azuremlschemas.azureedge.net/latest/amlCompute.schema.json
+name: cpu-cluster
+type: amlcompute
+size: STANDARD_DS3_v2
+min_instances: 0
+max_instances: 4
+idle_time_before_scale_down: 120
+tier: low_priority</code></pre><ul><li><code>min_instances: 0</code> means no node charge while idle.</li><li><code>tier: low_priority</code> is cheaper but can be preempted; use it only for work that can restart.</li><li>Serverless: set <code>resources.instance_type</code> and <code>instance_count</code>, and <code>queue_settings.job_tier: Spot</code> for low cost. In pipelines use <code>default_compute: azureml:serverless</code>.</li><li>Older GPU series (NC, NCv2, ND, NCv3) are retired, so do not pick them in a design.</li></ul><h3 id="c1.1.4">1.1.4</h3><p class="bul">Configure identity and access management for workspaces</p><table><tr><th>Built-in role</th><th>Can do</th></tr><tr><td><b>AzureML Data Scientist</b></td><td>Everything in the workspace <b>except</b> creating or deleting compute and changing the workspace</td></tr><tr><td><b>AzureML Compute Operator</b></td><td>Create, manage, delete and use compute</td></tr><tr><td><b>Reader</b></td><td>Read only, including datastore credentials</td></tr><tr><td><b>Contributor</b></td><td>Create and edit assets and compute</td></tr><tr><td><b>Owner</b></td><td>Everything, including role assignments</td></tr><tr><td><b>AzureML Registry User</b></td><td>Use and manage registry assets, not the registry itself</td></tr></table><pre><code>az role assignment create --role &quot;AzureML Data Scientist&quot; \
+  --assignee &quot;&lt;group-object-id&gt;&quot; \
+  --scope &quot;/subscriptions/&lt;sub&gt;/resourceGroups/rg-ml/providers/Microsoft.MachineLearningServices/workspaces/ws-fraud&quot;</code></pre><ul><li>Assign to <b>groups</b>, at the <b>smallest scope</b>. Use a custom role (<code>Actions</code>, <code>NotActions</code>, <code>AssignableScopes</code>) when no built-in role fits.</li><li>Two different questions: <i>who can act in the workspace</i> (RBAC on the user) and <i>what a job or endpoint can reach</i> (the <b>managed identity</b> on the compute, job or endpoint).</li><li>A job identity can be <code>user_identity</code> or <code>managed</code>.</li></ul><h2>1.2 Create and manage assets in a Machine Learning workspace</h2><h3 id="c1.2.1">1.2.1</h3><p class="bul">Create and manage data assets</p><table><tr><th>Data asset type</th><th>Points to</th><th>Use when</th></tr><tr><td><code>uri_file</code></td><td>One file</td><td>A single CSV or Parquet file</td></tr><tr><td><code>uri_folder</code></td><td>A folder</td><td>Images, many files</td></tr><tr><td><code>mltable</code></td><td>A table definition (a file named <code>MLTable</code>)</td><td>Schema and transformations travel with the data; AutoML tabular jobs</td></tr></table><pre><code>$schema: https://azuremlschemas.azureedge.net/latest/data.schema.json
+type: uri_file
+name: claims-train
+version: &quot;3&quot;
+path: azureml://datastores/claims_blob/paths/2026/train.csv</code></pre><pre><code>az ml data create -f data.yml</code></pre><ul><li>Reference it as <code>azureml:claims-train:3</code>. Versions are immutable and the type cannot change between versions.</li><li><b>Archive</b> (<code>az ml data archive</code>), do not delete. Restore with <code>az ml data restore</code>.</li><li>Input modes: <code>ro_mount</code> (stream), <code>download</code> (copy first), <code>direct</code> (pass the URI).</li></ul><p><b>Trap:</b> a version fixes the <i>reference</i>, not the bytes. If files at that path are overwritten, you cannot reproduce the run.</p><h3 id="c1.2.2">1.2.2</h3><p class="bul">Create and manage environments</p><p>An <b>environment</b> is the runtime of a job or deployment: a Docker image, optionally plus a conda file. Curated environments are maintained by Microsoft; custom ones are yours.</p><pre><code>$schema: https://azuremlschemas.azureedge.net/latest/environment.schema.json
+name: fraud-train
+version: &quot;2&quot;
+image: mcr.microsoft.com/azureml/openmpi4.1.0-ubuntu22.04:latest
+conda_file: conda.yml</code></pre><pre><code>az ml environment create -f environment.yml</code></pre><p>Use it as <code>azureml:fraud-train:2</code> or <code>azureml:fraud-train@latest</code>. For reproducible retraining pin <b>both</b> package versions and the base image (by digest), and reference an explicit version, not <code>@latest</code>.</p><h3 id="c1.2.3">1.2.3</h3><p class="bul">Create and manage components</p><p>A <b>component</b> is a reusable, versioned pipeline step: inputs, outputs, code, environment and command.</p><pre><code>$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+type: command
+name: prep_data
+version: &quot;1&quot;
+inputs:
+  raw_data:
+    type: uri_folder
+  test_ratio:
+    type: number
+    default: 0.2
+outputs:
+  prepared:
+    type: uri_folder
+code: ./src
+environment: azureml:fraud-train:2
+command: &gt;-
+  python prep.py --raw ${{inputs.raw_data}} --ratio ${{inputs.test_ratio}}
+  --out ${{outputs.prepared}}</code></pre><pre><code>az ml component create -f prep.yml</code></pre><p><code>is_deterministic</code> defaults to true, so a step with unchanged inputs and code can <b>reuse cached output</b>. Set it false for a step that reads changing external data.</p><h3 id="c1.2.4">1.2.4</h3><p class="bul">Share assets across workspaces by using registries</p><p>A <b>registry</b> shares <b>models, components, environments and data assets</b> across workspaces and regions.</p><pre><code>name: contoso-ml-registry
+location: westeurope
+replication_locations:
+  - location: westeurope
+  - location: eastus</code></pre><pre><code>az ml registry create --file registry.yml --resource-group rg-shared
+az ml environment create -f environment.yml --registry-name contoso-ml-registry
+az ml model share --name fraud --version 4 --registry-name contoso-ml-registry \
+  --share-with-name fraud --share-with-version 1</code></pre><ul><li>Reference: <code>azureml://registries/contoso-ml-registry/models/fraud/versions/1</code>.</li><li>The name and primary region cannot be changed later.</li><li><b>Promotion pattern:</b> train in dev, publish to the registry, deploy in test and production from the registry. One lineage, no file copies.</li></ul><h2>1.3 Implement infrastructure as code for Machine Learning</h2><h3 id="c1.3.1">1.3.1</h3><p class="bul">Configure GitHub integration with Machine Learning to enable secure access</p><p>GitHub Actions should sign in with <b>OpenID Connect (OIDC)</b>: no client secret is stored.</p><ol><li>Create a user-assigned managed identity (or Entra app).</li><li>Add a <b>federated credential</b> whose subject names the repository and branch or environment, for example <code>repo:contoso/fraud:environment:prod</code>.</li><li>Give that identity the least Azure role it needs.</li><li>In the workflow grant <code>id-token: write</code> and use <code>azure/login</code>.</li></ol><pre><code>permissions:
+  id-token: write
+  contents: read
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      - run: az ml job create -f jobs/train.yml -g rg-ml -w ws-fraud --stream</code></pre><p><b>Traps:</b> without <code>id-token: write</code> no token can be requested. The three IDs are identifiers, not passwords. <code>creds: ${{ secrets.AZURE_CREDENTIALS }}</code> is the older secret-based form. A branch or environment that does not match the federated subject fails to sign in.</p><h3 id="c1.3.2">1.3.2</h3><p class="bul">Deploy Machine Learning workspaces and resources by using Bicep and Azure CLI</p><p><b>Bicep</b> declares resources; the <b>Azure CLI</b> deploys them.</p><pre><code>param location string = resourceGroup().location
+param workspaceName string
+param storageId string
+param keyVaultId string
+param appInsightsId string
+
+resource ws &#x27;Microsoft.MachineLearningServices/workspaces@2024-10-01&#x27; = {
+  name: workspaceName
+  location: location
+  identity: { type: &#x27;SystemAssigned&#x27; }
+  properties: {
+    storageAccount: storageId
+    keyVault: keyVaultId
+    applicationInsights: appInsightsId
+    publicNetworkAccess: &#x27;Disabled&#x27;
+  }
+}
+
+output workspaceId string = ws.id</code></pre><pre><code>az deployment group what-if -g rg-ml -f main.bicep -p dev.bicepparam
+az deployment group create  -g rg-ml -f main.bicep -p dev.bicepparam</code></pre><ul><li><code>what-if</code> previews changes: put it on pull requests.</li><li>One template, one parameter file per environment.</li><li>Incremental mode (the default) leaves resources that are not in the template; complete mode deletes them.</li><li>Workspace assets (jobs, models, endpoints) are usually created with <code>az ml</code>, not Bicep.</li></ul><h3 id="c1.3.3">1.3.3</h3><p class="bul">Automate resource provisioning by using GitHub Actions workflows</p><p>In this pipeline a pull request runs <code>what-if</code> against dev, and a merge to <code>main</code> deploys to production. Required reviewers on the <code>prod</code> <b>GitHub environment</b> make the deployment wait for approval. Each environment name needs its own federated credential.</p><pre><code>on:
+  pull_request:
+    paths: [&quot;infra/**&quot;]
+  push:
+    branches: [main]
+    paths: [&quot;infra/**&quot;]
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: ${{ github.event_name == &#x27;push&#x27; &amp;&amp; &#x27;prod&#x27; || &#x27;dev&#x27; }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      - if: github.event_name == &#x27;pull_request&#x27;
+        run: az deployment group what-if -g rg-ml -f infra/main.bicep -p infra/dev.bicepparam
+      - if: github.event_name == &#x27;push&#x27;
+        run: az deployment group create -g rg-ml -f infra/main.bicep -p infra/prod.bicepparam</code></pre><p>Triggers to recognise: <code>push</code>, <code>pull_request</code>, <code>schedule</code> (cron) and <code>workflow_dispatch</code> (manual button). <code>needs:</code> orders jobs.</p><h3 id="c1.3.4">1.3.4</h3><p class="bul">Restrict network access to Machine Learning workspaces</p><p>Two directions:</p><table><tr><th>Direction</th><th>Control</th></tr><tr><td><b>Inbound</b> to the workspace</td><td>Private endpoint, with public network access disabled</td></tr><tr><td><b>Outbound</b> from managed compute</td><td>Workspace <b>managed virtual network</b> isolation mode</td></tr></table><table><tr><th>Isolation mode</th><th>Outbound</th></tr><tr><td><code>allow_internet_outbound</code></td><td>Anything on the internet; private endpoints for Azure resources</td></tr><tr><td><code>allow_only_approved_outbound</code></td><td>Only your approved rules (private endpoint, service tag, FQDN). Protects against data exfiltration</td></tr></table><pre><code>az ml workspace create --name ws-secure -g rg-ml \
+  --managed-network allow_only_approved_outbound
+az ml workspace provision-network -g rg-ml -n ws-secure</code></pre><ul><li>Isolation <b>cannot be disabled</b> once enabled, and internet-outbound cannot be changed to approved-only; delete compute before changing network settings.</li><li>FQDN rules use a billed Azure Firewall and ports 80 and 443 only.</li><li>The workspace identity needs the <i>Azure AI Enterprise Network Connection Approver</i> role to approve private endpoints automatically.</li><li>Model monitoring is <b>not supported</b> with approved-only outbound.</li></ul><h3 id="c1.3.5">1.3.5</h3><p class="bul">Manage source control for machine learning projects by using Git</p><p>Keep in Git: training code, job and endpoint YAML, Bicep, workflows, prompts and evaluation data small enough to version. Keep <b>out</b>: secrets, datasets, model binaries, <code>.env</code> files.</p><pre><code>git switch -c feature/new-features
+git add src/ jobs/
+git commit -m &quot;Add claim frequency features&quot;
+git push -u origin feature/new-features</code></pre><ul><li>Work on branches, merge by pull request with required checks.</li><li><code>.gitignore</code> excludes data and secrets. A secret already committed must be <b>rotated</b>; deleting the file leaves it in history.</li><li><code>git revert</code> undoes a commit safely on a shared branch; rewriting history does not.</li><li>When you submit a job from a Git folder, Azure Machine Learning records the repository, branch and commit with the run, which links the model back to the code.</li></ul><h1 class="domain">Domain 2: Implement machine learning model lifecycle and operations (25-30%)</h1><h2>2.1 Orchestrate model training</h2><h3 id="c2.1.1">2.1.1</h3><p class="bul">Configure experiment tracking with MLflow</p><p>Azure Machine Learning uses <b>MLflow</b> for tracking. Install <code>mlflow azureml-mlflow</code>.</p><pre><code>import mlflow
+
+mlflow.set_experiment(&quot;fraud-detection&quot;)      # not needed inside a job
+with mlflow.start_run():
+    mlflow.log_param(&quot;max_depth&quot;, 6)          # one value per run
+    mlflow.log_params({&quot;lr&quot;: 0.1, &quot;trees&quot;: 200})
+    for epoch, auc in enumerate([0.71, 0.78, 0.81]):
+        mlflow.log_metric(&quot;val_auc&quot;, auc, step=epoch)
+    mlflow.log_artifact(&quot;confusion_matrix.png&quot;)</code></pre><pre><code>mlflow.autolog()   # params, metrics and the model from supported libraries</code></pre><ul><li>In a submitted job the run already exists, so you do not need <code>start_run</code>. Set the experiment with <code>experiment_name:</code> in the job YAML.</li><li><b>Parameter</b> = input fixed for the run. <b>Metric</b> = number that can change over steps. <b>Artifact</b> = file.</li><li>Reading a run returns only the <i>latest</i> value of a metric; use <code>MlflowClient().get_metric_history</code> for all steps.</li><li>From your laptop, point MLflow at the workspace with the workspace tracking URI.</li></ul><h3 id="c2.1.2">2.1.2</h3><p class="bul">Use automated machine learning to explore optimal models</p><p><b>AutoML</b> tries algorithms and featurisation for classification, regression, forecasting, computer vision and NLP.</p><pre><code>$schema: https://azuremlsdk2.blob.core.windows.net/preview/0.0.1/autoMLJob.schema.json
+type: automl
+experiment_name: fraud-automl
+task: classification
+primary_metric: AUC_weighted
+target_column_name: is_fraud
+training_data:
+  path: ./train_data
+  type: mltable
+compute: azureml:cpu-cluster
+n_cross_validations: 5
+limits:
+  timeout_minutes: 120
+  max_trials: 20
+  max_concurrent_trials: 4
+  enable_early_termination: true
+featurization:
+  mode: auto</code></pre><ul><li><b>Imbalanced classes:</b> choose <code>AUC_weighted</code>, not <code>accuracy</code>.</li><li>Regression and forecasting metrics include <code>normalized_root_mean_squared_error</code> and <code>r2_score</code>.</li><li><code>limits</code> control cost. <code>allowed_training_algorithms</code> and <code>blocked_training_algorithms</code> narrow the search.</li><li>Without explicit validation data: over 20,000 rows it holds out 10%; smaller data uses cross-validation.</li></ul><h3 id="c2.1.3">2.1.3</h3><p class="bul">Use notebooks for experimentation and exploration</p><p><b>Notebooks</b> on a compute instance are for exploring: the kernel keeps state, you see results immediately. They are not a production mechanism.</p><p>Move to a job or pipeline when the work must be repeatable: parameterise it into scripts, pin the environment, and track with MLflow.</p><ul><li>A compute instance is for one user. Set <b>idle shutdown</b> and a schedule, because it bills while running.</li><li>Run notebooks against data assets, not files copied to the instance.</li></ul><h3 id="c2.1.4">2.1.4</h3><p class="bul">Automate hyperparameter tuning</p><p>A <b>sweep job</b> tunes hyperparameters. It has a trial command, a search space, sampling, an objective, limits and optional early termination.</p><pre><code>$schema: https://azuremlschemas.azureedge.net/latest/sweepJob.schema.json
+type: sweep
+trial:
+  code: ./src
+  command: &gt;-
+    python train.py --data ${{inputs.data}}
+    --lr ${{search_space.lr}} --depth ${{search_space.depth}}
+  environment: azureml:fraud-train:2
+inputs:
+  data:
+    type: uri_file
+    path: azureml:claims-train:3
+compute: azureml:cpu-cluster
+sampling_algorithm: random
+search_space:
+  lr:
+    type: loguniform
+    min_value: -7
+    max_value: -1
+  depth:
+    type: choice
+    values: [3, 6, 9]
+objective:
+  goal: maximize
+  primary_metric: val_auc
+early_termination:
+  type: bandit
+  slack_factor: 0.1
+  evaluation_interval: 1
+  delay_evaluation: 5
+limits:
+  max_total_trials: 40
+  max_concurrent_trials: 4
+  timeout: 7200</code></pre><p>The script <b>must log the primary metric with the same name</b>: <code>mlflow.log_metric(&quot;val_auc&quot;, value)</code>.</p><table><tr><th>Sampling</th><th>Notes</th></tr><tr><td><code>random</code></td><td>Any distribution; good default; <code>rule: sobol</code> spreads points more evenly</td></tr><tr><td><code>grid</code></td><td><code>choice</code> only; tries every combination</td></tr><tr><td><code>bayesian</code></td><td>Learns from earlier trials; <code>choice</code>, <code>uniform</code>, <code>quniform</code></td></tr></table><table><tr><th>Early termination</th><th>Stops a trial when</th></tr><tr><td><code>bandit</code></td><td>It is outside <code>slack_factor</code> or <code>slack_amount</code> of the best</td></tr><tr><td><code>median_stopping</code></td><td>It is below the median of running averages</td></tr><tr><td><code>truncation_selection</code></td><td>It is in the lowest <code>truncation_percentage</code></td></tr></table><p><code>loguniform</code> bounds are <b>exponents</b>: the value is between exp(min) and exp(max).</p><h3 id="c2.1.5">2.1.5</h3><p class="bul">Run model training scripts</p><p>A <b>command job</b> runs a script on compute.</p><pre><code>$schema: https://azuremlschemas.azureedge.net/latest/commandJob.schema.json
+code: ./src
+command: &gt;-
+  python train.py --data ${{inputs.training_data}} --lr ${{inputs.lr}}
+  --model-dir ${{outputs.model}}
+inputs:
+  training_data:
+    type: uri_file
+    path: azureml:claims-train:3
+    mode: ro_mount
+  lr: 0.1
+outputs:
+  model:
+    type: uri_folder
+environment: azureml:fraud-train:2
+compute: azureml:cpu-cluster
+experiment_name: fraud-detection
+limits:
+  timeout: 3600</code></pre><pre><code>az ml job create -f train.yml --stream
+az ml job download -n &lt;job-name&gt; --all</code></pre><pre><code>from azure.ai.ml import command, Input
+
+job = command(
+    code=&quot;./src&quot;,
+    command=&quot;python train.py --data ${{inputs.training_data}}&quot;,
+    inputs={&quot;training_data&quot;: Input(type=&quot;uri_file&quot;, path=&quot;azureml:claims-train:3&quot;)},
+    environment=&quot;azureml:fraud-train:2&quot;,
+    compute=&quot;cpu-cluster&quot;,
+)
+returned = ml_client.jobs.create_or_update(job)
+ml_client.jobs.stream(returned.name)</code></pre><p>Override a value at submit time without editing the file: <code>--set inputs.lr=0.05</code>.</p><h3 id="c2.1.6">2.1.6</h3><p class="bul">Manage distributed training for large and deep learning models</p><p>Set <code>distribution</code> and <code>resources.instance_count</code>.</p><pre><code>command: python train.py
+environment: azureml:AzureML-acpt-pytorch-2.8-cuda12.6@latest
+compute: azureml:gpu-cluster
+resources:
+  instance_count: 2
+distribution:
+  type: pytorch
+  process_count_per_instance: 4</code></pre><table><tr><th><code>type</code></th><th>For</th></tr><tr><td><code>pytorch</code></td><td>PyTorch distributed data parallel</td></tr><tr><td><code>tensorflow</code></td><td>Workers and parameter servers</td></tr><tr><td><code>mpi</code></td><td>MPI and Horovod-style launches</td></tr><tr><td><code>ray</code></td><td>Ray clusters</td></tr></table><ul><li>Usually one process per GPU: 2 nodes with 4 GPUs gives <code>WORLD_SIZE</code> 8.</li><li>The job sets <code>MASTER_ADDR</code>, <code>MASTER_PORT</code>, <code>WORLD_SIZE</code>, <code>NODE_RANK</code>, <code>RANK</code> and <code>LOCAL_RANK</code>.</li><li><b>Data parallel</b> (same model, split data) covers most cases; <b>model parallel</b> is for models too big for one GPU.</li><li>A sweep is <b>not</b> distributed training: its trials are independent models.</li></ul><h3 id="c2.1.7">2.1.7</h3><p class="bul">Implement training pipelines</p><p>A <b>pipeline</b> chains components. Outputs of one step feed the next, which creates the order.</p><pre><code>$schema: https://azuremlschemas.azureedge.net/latest/pipelineJob.schema.json
+type: pipeline
+experiment_name: fraud-pipeline
+settings:
+  default_compute: azureml:cpu-cluster
+inputs:
+  raw:
+    type: uri_folder
+    path: azureml:claims-raw:1
+jobs:
+  prep:
+    type: command
+    component: ./prep.yml
+    inputs:
+      raw_data: ${{parent.inputs.raw}}
+  train:
+    type: command
+    component: ./train_component.yml
+    inputs:
+      data: ${{parent.jobs.prep.outputs.prepared}}</code></pre><pre><code>az ml job create --file pipeline.yml</code></pre><ul><li><code>${{parent.inputs.x}}</code> and <code>${{parent.jobs.&lt;step&gt;.outputs.y}}</code> are the two expressions to know.</li><li>Unchanged deterministic steps are <b>reused</b>. Force a full run with <code>settings.force_rerun: true</code>.</li><li>Run on a schedule with <code>az ml schedule create</code>, or from GitHub Actions.</li></ul><h3 id="c2.1.8">2.1.8</h3><p class="bul">Compare model performance across jobs</p><ul><li>Compare runs in studio or with <code>mlflow.search_runs</code>, on the <b>same validation data</b> and the metric that matches the business cost.</li></ul><pre><code>runs = mlflow.search_runs(experiment_names=[&quot;fraud-detection&quot;],
+                          order_by=[&quot;metrics.val_auc DESC&quot;], max_results=5)
+best_run_id = runs.iloc[0][&quot;run_id&quot;]</code></pre><table><tr><th>Situation</th><th>Metric</th></tr><tr><td>Rare positive class, missing one is costly</td><td>Recall, or precision-recall based</td></tr><tr><td>False alarms are costly</td><td>Precision</td></tr><tr><td>Ranking quality across thresholds</td><td>AUC</td></tr><tr><td>Regression with outliers</td><td>MAE is less sensitive than RMSE</td></tr></table><p><b>Trap:</b> training accuracy, run time and recency say nothing about generalisation.</p><h2>2.2 Implement model registration and versioning</h2><h3 id="c2.2.1">2.2.1</h3><p class="bul">Package a feature retrieval specification with the model artifact</p><p>With the <b>managed feature store</b>, a <b>feature retrieval specification</b> is the list of features a model needs. It is saved <b>with the model artifact</b> so that inference looks up the same features, defined the same way, as training. This prevents <b>training/serving skew</b>.</p><pre><code>from azure.identity import DefaultAzureCredential
+from azureml.featurestore import FeatureStoreClient
+
+featurestore = FeatureStoreClient(credential=DefaultAzureCredential(), subscription_id=&quot;&lt;sub&gt;&quot;,
+                                  resource_group_name=&quot;rg-ml&quot;, name=&quot;contoso-features&quot;)
+features = featurestore.resolve_feature_uri(
+    [&quot;transactions:1:txn_count_7d&quot;, &quot;accounts:1:account_age_days&quot;])
+featurestore.generate_feature_retrieval_spec(&quot;./model_folder&quot;, features)</code></pre><p>The training script copies <code>feature_retrieval_spec.yaml</code> into the model output folder, and then registers the model.</p><ul><li><b>Feature set</b> = source + transformation + index columns + timestamp. Versioned and immutable.</li><li><b>Point-in-time join</b> uses only feature values known at the event time, which prevents data leakage.</li><li>Offline store (data lake) for training and batch; online store (Redis) for low-latency lookups.</li></ul><h3 id="c2.2.2">2.2.2</h3><p class="bul">Register an MLflow model</p><p>An <b>MLflow model</b> is a folder with an <code>MLmodel</code> file describing its flavours, environment (<code>conda.yaml</code>) and <b>signature</b> (input and output schema).</p><pre><code>from mlflow.models import infer_signature
+
+signature = infer_signature(X_train, model.predict(X_train))
+mlflow.sklearn.log_model(model, artifact_path=&quot;model&quot;, signature=signature)</code></pre><pre><code>az ml model create --name fraud --version 1 --type mlflow_model \
+  --path azureml://jobs/&lt;job-name&gt;/outputs/artifacts/paths/model/</code></pre><pre><code>from azure.ai.ml.entities import Model
+ml_client.models.create_or_update(Model(
+    name=&quot;fraud&quot;, type=&quot;mlflow_model&quot;,
+    path=&quot;azureml://jobs/&lt;job-name&gt;/outputs/artifacts/paths/model/&quot;))</code></pre><ul><li>Model types: <code>mlflow_model</code>, <code>custom_model</code>, <code>triton_model</code>.</li><li>MLflow models can be deployed <b>without a scoring script or environment</b>.</li><li>Newer MLflow versions save scikit-learn models in the safer <code>skops</code> format and refuse tree models unless you list trusted types. Passing <code>serialization_format=&quot;cloudpickle&quot;</code> uses the older format; only load such files from sources you trust.</li><li>Registering from the job keeps lineage to code, data and parameters.</li><li>Only description and tags of a registered version can be changed.</li></ul><h3 id="c2.2.3">2.2.3</h3><p class="bul">Evaluate a model by using responsible AI principles</p><p>The <b>Responsible AI dashboard</b> (tabular classification and regression):</p><table><tr><th>Component</th><th>Answers</th></tr><tr><td>Data analysis</td><td>Is the data skewed or unbalanced?</td></tr><tr><td>Model overview and fairness</td><td>Does performance differ between groups?</td></tr><tr><td>Error analysis</td><td>Which cohorts fail most?</td></tr><tr><td>Model interpretability</td><td>Which features drive predictions, overall and for one row?</td></tr><tr><td>Counterfactual what-if</td><td>What change would flip this prediction?</td></tr><tr><td>Causal analysis</td><td>What is the effect of changing a feature on the outcome?</td></tr></table><ul><li>Needs a registered <b>MLflow scikit-learn</b> model with <code>predict</code> (and <code>predict_proba</code>), data as Parquet, and a sample of about 5,000 rows or fewer for the views. AutoML MLflow models are not supported.</li><li>A <b>scorecard</b> exports a PDF for non-technical reviewers.</li></ul><p><b>Traps:</b> "why was this person refused" = local interpretability; "what would have to change" = counterfactual; "would a discount increase sales" = causal.</p><h3 id="c2.2.4">2.2.4</h3><p class="bul">Manage model lifecycle, including archiving models</p><pre><code>az ml model archive --name fraud --version 2
+az ml model update --name fraud --version 3 --set tags.stage=production
+az ml model restore --name fraud --version 2</code></pre><ul><li><b>Archive</b> hides a model from default lists. It can still be referenced, so existing deployments keep working, and its lineage is kept.</li><li>Omitting <code>--version</code> archives the whole model name; new versions under an archived name are archived too.</li><li><b>Delete</b> removes it; not what you want when audit requires history.</li><li>Use tags to record stage and approval.</li></ul><h2>2.3 Deploy machine learning models for production environments</h2><h3 id="c2.3.1">2.3.1</h3><p class="bul">Deploy models as real-time or batch endpoints with managed inference options</p><table><tr><th></th><th><b>Online endpoint</b></th><th><b>Batch endpoint</b></th></tr><tr><td>Request</td><td>Synchronous, milliseconds</td><td>Asynchronous job over files</td></tr><tr><td>Compute</td><td>Instances stay running</td><td>Cluster, can scale to zero</td></tr><tr><td>Use</td><td>Live apps</td><td>Millions of records on a schedule</td></tr></table><pre><code>$schema: https://azuremlschemas.azureedge.net/latest/managedOnlineEndpoint.schema.json
+name: fraud-endpoint
+auth_mode: aad_token</code></pre><pre><code>$schema: https://azuremlschemas.azureedge.net/latest/managedOnlineDeployment.schema.json
+name: blue
+endpoint_name: fraud-endpoint
+model: azureml:fraud:3
+code_configuration:
+  code: ./score
+  scoring_script: score.py
+environment: azureml:fraud-infer:1
+instance_type: Standard_DS3_v2
+instance_count: 3</code></pre><pre><code># score.py
+import json, os, joblib
+
+def init():          # once, at container start
+    global model
+    model = joblib.load(os.path.join(os.getenv(&quot;AZUREML_MODEL_DIR&quot;), &quot;model.pkl&quot;))
+
+def run(raw_data):   # every request
+    data = json.loads(raw_data)[&quot;data&quot;]
+    return model.predict(data).tolist()</code></pre><pre><code>az ml online-endpoint create -f endpoint.yml
+az ml online-deployment create -f blue.yml --all-traffic</code></pre><p>Batch deployment settings:</p><pre><code>$schema: https://azuremlschemas.azureedge.net/latest/modelBatchDeployment.schema.json
+name: nightly
+endpoint_name: fraud-batch
+type: model
+model: azureml:fraud:3
+compute: azureml:batch-cluster
+resources:
+  instance_count: 2
+settings:
+  mini_batch_size: 10
+  max_concurrency_per_instance: 2
+  output_action: append_row
+  output_file_name: predictions.csv
+  error_threshold: -1
+  retry_settings:
+    max_retries: 3
+    timeout: 300</code></pre><ul><li>A batch scoring script's <code>run(mini_batch)</code> receives a <b>list of file paths</b>.</li><li><code>mini_batch_size</code> is files per batch; <code>error_threshold: -1</code> ignores all failures.</li><li>Azure reserves extra quota (about 20%) for online deployments, used during upgrades.</li><li>Use at least 3 instances for high availability.</li></ul><h3 id="c2.3.2">2.3.2</h3><p class="bul">Test and troubleshoot model endpoints</p><p>Test locally first (needs Docker):</p><pre><code>az ml online-endpoint create --local -f endpoint.yml
+az ml online-deployment create --local -f blue.yml
+az ml online-endpoint invoke --local -n fraud-endpoint --request-file sample.json</code></pre><pre><code>az ml online-deployment get-logs -e fraud-endpoint -n blue -l 100
+az ml online-deployment get-logs -e fraud-endpoint -n blue --container storage-initializer
+az ml online-endpoint invoke -n fraud-endpoint --deployment-name green --request-file sample.json</code></pre><table><tr><th>Symptom</th><th>Look at</th></tr><tr><td>Deployment fails before the server starts, downloading the model</td><td><code>storage-initializer</code> container logs</td></tr><tr><td>Errors in <code>init()</code> or <code>run()</code></td><td>Inference server logs (default)</td></tr><tr><td><code>ImageBuildFailure</code></td><td>Environment definition and image build log</td></tr><tr><td><code>OutOfQuota</code></td><td>Instance quota, including the reserved extra</td></tr><tr><td>429 responses</td><td>Concurrency and instance count</td></tr></table><p>Custom environments need <code>azureml-inference-server-http</code> in the conda file.</p><h3 id="c2.3.3">2.3.3</h3><p class="bul">Implement progressive rollout and safe rollback strategies</p><p><b>Blue/green</b> (split): both serve real users.</p><pre><code>az ml online-deployment create -f green.yml          # gets 0% traffic
+az ml online-endpoint invoke -n fraud-endpoint --deployment-name green --request-file sample.json
+az ml online-endpoint update -n fraud-endpoint --traffic &quot;blue=90 green=10&quot;
+az ml online-endpoint update -n fraud-endpoint --traffic &quot;blue=0 green=100&quot;</code></pre><p><b>Mirroring</b> (shadow): green receives a <b>copy</b> of live requests; users only ever get blue's answer.</p><pre><code>az ml online-endpoint update -n fraud-endpoint --mirror-traffic &quot;green=10&quot;</code></pre><ul><li>Mirror maximum 50%, one target deployment, not on Kubernetes endpoints. A deployment gets live <b>or</b> mirrored traffic, not both.</li><li><b>Rollback</b> = set traffic back. Keep blue until the agreed window ends.</li><li>Traffic must add up to 100% (or 0% to disable).</li><li>Order: deploy at 0%, test directly, mirror, shift a little, compare, shift all, delete old.</li></ul><h2>2.4 Monitor and maintain machine learning models in production</h2><h3 id="c2.4.1">2.4.1</h3><p class="bul">Detect and analyze data drift</p><p><b>Model monitoring</b> compares production data with reference data.</p><table><tr><th>Signal</th><th>Detects</th><th>Example metrics</th></tr><tr><td>Data drift</td><td>Input distribution changed</td><td>Jensen-Shannon distance, Population Stability Index, Wasserstein, Kolmogorov-Smirnov, Chi-squared</td></tr><tr><td>Prediction drift</td><td>Output distribution changed</td><td>Same, plus Chebyshev</td></tr><tr><td>Data quality</td><td>Broken inputs</td><td>Null value rate, data type error rate, out-of-bounds rate</td></tr><tr><td>Feature attribution drift (preview)</td><td>What drives predictions changed</td><td>NDCG</td></tr><tr><td>Model performance (preview)</td><td>Accuracy fell</td><td>Accuracy, precision, recall, MAE, RMSE</td></tr></table><ul><li>Reference for data drift and quality: <b>training</b> data. For prediction drift: <b>validation</b> data.</li><li>Managed online endpoints with data collection enabled collect automatically; batch or external models need your own collection.</li></ul><pre><code>$schema: http://azureml/sdk-2-0/Schedule.json
+name: fraud-monitoring
+trigger:
+  type: recurrence
+  frequency: day
+  interval: 1
+  schedule:
+    hours: 3
+    minutes: 15
+create_monitor:
+  compute:
+    instance_type: standard_e4s_v3
+    runtime_version: &quot;3.4&quot;
+  monitoring_target:
+    ml_task: classification
+    endpoint_deployment_id: azureml:fraud-endpoint:blue
+  alert_notification:
+    emails:
+      - mlops@contoso.com</code></pre><pre><code>az ml schedule create -f monitoring.yml</code></pre><p><b>Trap:</b> data drift is a signal, not proof the model is worse. <b>Concept drift</b> (the input-to-outcome relationship changed) needs actual outcomes to detect.</p><h3 id="c2.4.2">2.4.2</h3><p class="bul">Monitor performance metrics of models deployed to production</p><p>Performance monitoring needs <b>ground truth</b>, which often arrives late.</p><ul><li>Each prediction carries a <b>correlation ID</b>; join the later real outcome to it.</li><li>Signal <code>model_performance</code> uses <code>production_data.data_column_names</code> (<code>prediction</code>, <code>correlation_id</code>), reference data with <code>data_context: ground_truth</code>, and <code>metric_thresholds</code> such as accuracy 0.9.</li><li>Operational metrics are separate: endpoint latency, requests per minute, error codes, CPU and GPU use, in Azure Monitor. Autoscale rules use these.</li></ul><p><b>Trap:</b> healthy latency and zero errors say nothing about whether predictions are right.</p><h3 id="c2.4.3">2.4.3</h3><p class="bul">Configure retraining or alert triggers when thresholds are exceeded</p><table><tr><th>Need</th><th>Wire up</th></tr><tr><td>Tell people</td><td><code>alert_notification.emails</code> in the monitor</td></tr><tr><td>Retrain automatically</td><td>Monitor run status event in <b>Event Grid</b>, then Logic App or Function, then start the pipeline or GitHub workflow</td></tr><tr><td>React to endpoint health</td><td>Azure Monitor alert rule with an action group</td></tr></table><ul><li>There is <b>no built-in "retrain" switch</b>. You connect the event to a pipeline.</li><li>Event Grid: subscribe to <i>run status changed</i> and filter on the run tag <code>azureml_modelmonitor_threshold_breached</code>. The <i>dataset drift detected</i> event belongs to the old v1 drift feature.</li><li>A retrained model must still pass evaluation before it replaces the current one.</li></ul><h1 class="domain">Domain 3: Design and implement a GenAIOps infrastructure (20-25%)</h1><h2>3.1 Implement Foundry environments and platform configuration</h2><h3 id="c3.1.1">3.1.1</h3><p class="bul">Create and configure Foundry resources and project environments</p><p>A <b>Foundry resource</b> (<code>Microsoft.CognitiveServices/accounts</code>) holds model deployments and security settings. <b>Projects</b> (<code>accounts/projects</code>) inside it separate teams and applications: agents, evaluations, connections and access.</p><pre><code>az cognitiveservices account create -n contoso-ai -g rg-ai -l swedencentral \
+  --kind AIServices --sku S0 --custom-domain contoso-ai --allow-project-management
+az cognitiveservices account project create -n contoso-ai -g rg-ai --project-name support</code></pre><ul><li>Project endpoint: <code>https://&lt;resource&gt;.services.ai.azure.com/api/projects/&lt;project&gt;</code>.</li><li>Separate <b>dev, test and production</b> with separate resources (or at least projects), built from the same template.</li><li>A Foundry project is not an Azure Machine Learning workspace.</li></ul><h3 id="c3.1.2">3.1.2</h3><p class="bul">Configure identity and access management with managed identities and role-based access control (RBAC)</p><table><tr><th>Role</th><th>Use projects (data)</th><th>Create resources</th><th>Assign roles</th></tr><tr><td><b>Foundry User</b></td><td>Yes</td><td>No</td><td>No</td></tr><tr><td><b>Foundry Project Manager</b></td><td>Yes</td><td>No</td><td>Only Foundry User</td></tr><tr><td><b>Foundry Account Owner</b></td><td><b>No</b></td><td>Yes</td><td>Foundry User and some others</td></tr><tr><td><b>Foundry Owner</b></td><td>Yes</td><td>Yes</td><td>Yes</td></tr><tr><td><b>Foundry Agent Consumer</b></td><td>Call agents only</td><td>No</td><td>No</td></tr></table><p>These were renamed from <i>Azure AI User/Owner</i>. Do not use <code>Azure AI Developer</code> or <code>Cognitive Services</code> roles for Foundry work.</p><pre><code>az role assignment create --role &quot;Foundry User&quot; \
+  --assignee &lt;principal-id&gt; --scope &lt;project-resource-id&gt;</code></pre><ul><li><b>Fine-tuning</b> needs both control and data plane: Foundry Owner, or Foundry User plus Foundry Account Owner.</li><li>Applications use a <b>managed identity</b>, never keys. <code>DefaultAzureCredential</code> picks it up in Azure and your <code>az login</code> locally.</li><li>The <b>project's</b> managed identity needs roles on what it reaches (search, storage, monitoring).</li></ul><h3 id="c3.1.3">3.1.3</h3><p class="bul">Implement network security and private networking configurations</p><table><tr><th>Direction</th><th>Control</th></tr><tr><td>Inbound</td><td>Disable public network access and add a <b>private endpoint</b> (or allow selected IPs)</td></tr><tr><td>Outbound from agents</td><td><b>VNet injection</b> into a subnet delegated to <code>Microsoft.App/environments</code>, <code>/27</code> or larger</td></tr></table><ul><li>Private endpoints need <b>private DNS</b> so the service name resolves to the private IP.</li><li>The delegated subnet <b>cannot be changed later</b>, and outbound injection cannot be added to an existing deployment: redeploy.</li><li>A standard (network-secured) agent setup brings your own Storage, Azure AI Search and Cosmos DB; their private endpoints are <b>not</b> created for you.</li><li>Some tools still use public endpoints (web search), and some are unsupported when isolated.</li></ul><h3 id="c3.1.4">3.1.4</h3><p class="bul">Deploy infrastructure using Bicep templates and Azure CLI</p><pre><code>param aiName string
+param projectName string
+param location string = resourceGroup().location
+
+resource account &#x27;Microsoft.CognitiveServices/accounts@2025-06-01&#x27; = {
+  name: aiName
+  location: location
+  kind: &#x27;AIServices&#x27;
+  sku: { name: &#x27;S0&#x27; }
+  identity: { type: &#x27;SystemAssigned&#x27; }
+  properties: {
+    allowProjectManagement: true
+    customSubDomainName: aiName
+    disableLocalAuth: true
+    publicNetworkAccess: &#x27;Disabled&#x27;
+  }
+}
+
+resource project &#x27;Microsoft.CognitiveServices/accounts/projects@2025-06-01&#x27; = {
+  parent: account
+  name: projectName
+  location: location
+  identity: { type: &#x27;SystemAssigned&#x27; }
+  properties: {}
+}
+
+resource chat &#x27;Microsoft.CognitiveServices/accounts/deployments@2025-06-01&#x27; = {
+  parent: account
+  name: &#x27;chat&#x27;
+  sku: { name: &#x27;GlobalStandard&#x27;, capacity: 50 }
+  properties: {
+    model: { format: &#x27;OpenAI&#x27;, name: &#x27;gpt-4.1-mini&#x27;, version: &#x27;2025-04-14&#x27; }
+    versionUpgradeOption: &#x27;NoAutoUpgrade&#x27;
+  }
+}</code></pre><pre><code>az deployment group create -g rg-ai -f main.bicep -p aiName=contoso-ai projectName=support</code></pre><ul><li><code>disableLocalAuth: true</code> turns off API keys.</li><li><code>parent:</code> expresses the child resource; no <code>dependsOn</code> needed.</li><li>A template naming a retiring model fails with <code>ServiceModelDeprecating</code>.</li></ul><h2>3.2 Deploy and manage foundation models for production workloads</h2><h3 id="c3.2.1">3.2.1</h3><p class="bul">Deploy foundation models by using serverless API endpoints and managed compute options</p><table><tr><th></th><th><b>Serverless API</b></th><th><b>Managed compute</b></th></tr><tr><td>Who runs the GPUs</td><td>Microsoft</td><td>Dedicated to you</td></tr><tr><td>Billing</td><td>Per token, or provisioned units</td><td>Compute time while running</td></tr><tr><td>Scaling control</td><td>Quota and capacity</td><td>You choose machines and count</td></tr><tr><td>Typical for</td><td>Azure OpenAI and many partner models</td><td>Open models, custom adapters</td></tr></table><p>Deployment types apply to <b>serverless</b>:</p><table><tr><th>SKU</th><th>Processing</th><th>Billing</th></tr><tr><td><code>GlobalStandard</code></td><td>Any region</td><td>Per token</td></tr><tr><td><code>DataZoneStandard</code></td><td>Within EU or US zone</td><td>Per token</td></tr><tr><td><code>Standard</code></td><td>Within the Azure geography</td><td>Per token</td></tr><tr><td><code>GlobalProvisionedManaged</code>, <code>DataZoneProvisionedManaged</code>, <code>ProvisionedManaged</code></td><td>As named</td><td>Reserved PTU per hour</td></tr><tr><td><code>GlobalBatch</code>, <code>DataZoneBatch</code></td><td>As named</td><td>50% cheaper, 24-hour target</td></tr><tr><td><code>DeveloperTier</code></td><td>Any</td><td>For testing fine-tuned models; deleted after 24 hours; no SLA</td></tr></table><pre><code>az cognitiveservices account deployment create -n contoso-ai -g rg-ai \
+  --deployment-name chat --model-name gpt-4.1-mini --model-version 2025-04-14 \
+  --model-format OpenAI --sku-name GlobalStandard --sku-capacity 50</code></pre><p>Code passes the <b>deployment name</b> as <code>model</code>.</p><h3 id="c3.2.2">3.2.2</h3><p class="bul">Select appropriate models for specific use cases</p><p>Decide with evidence: run your own test set and compare quality, safety, latency and cost.</p><table><tr><th>Need</th><th>Lean to</th></tr><tr><td>High volume, simple classification or extraction</td><td>Small model (mini/nano)</td></tr><tr><td>Multi-step reasoning</td><td>Reasoning model</td></tr><tr><td>Images or audio in</td><td>Multimodal model</td></tr><tr><td>Search by meaning</td><td>Embedding model</td></tr><tr><td>Mixed easy and hard traffic</td><td>A <b>model router</b> deployment</td></tr></table><p>Use the model catalog's leaderboards and benchmarks to shortlist, then evaluate on your data. Also check region, deployment type, context length and <b>retirement date</b>.</p><h3 id="c3.2.3">3.2.3</h3><p class="bul">Implement model versioning and production deployment strategies</p><table><tr><th><code>versionUpgradeOption</code></th><th>Behaviour</th></tr><tr><td><code>OnceNewDefaultVersionAvailable</code></td><td>Moves within about two weeks of a new default version</td></tr><tr><td><code>OnceCurrentVersionExpired</code> (also when unset)</td><td>Moves when the current version retires</td></tr><tr><td><code>NoAutoUpgrade</code></td><td>Stays; <b>stops working</b> at retirement</td></tr></table><ul><li>Auto-upgrade applies to <b>standard</b> deployments. <b>Provisioned</b> deployments are not upgraded for you.</li><li>Lifecycle: Preview, GenerallyAvailable, Deprecating, Deprecated (retired). Retired models return <b>410</b>. GA models get at least 60 days notice; dates are not extended on request.</li><li>Safe rollout: create a second deployment of the new version, run the evaluation set against both, shift traffic in the application or gateway, watch, then delete the old one.</li><li>Fine-tuned models have separate <b>training</b> and <b>deployment</b> retirement dates.</li><li>The Azure CLI can show this option but cannot change it; use Bicep, REST or PowerShell.</li></ul><h3 id="c3.2.4">3.2.4</h3><p class="bul">Configure provisioned throughput units for high-volume workloads</p><p>A <b>PTU</b> is a unit of reserved processing capacity. Use it for steady, high volume with predictable latency needs.</p><ul><li>Quota is per subscription, region and deployment type, and <b>does not guarantee capacity</b>.</li><li>Billed per PTU per hour while the deployment exists; a 1-month or 1-year <b>Azure Reservation</b> lowers the price but also does not guarantee capacity. Deploy first, then reserve.</li><li>Size from your traffic shape: requests per minute, input and output tokens, and prompt cache rate. Use the capacity calculator and a load test.</li><li>Watch <b>Provisioned-managed utilization</b>. At 100% calls get <b>429</b> with <code>retry-after-ms</code>.</li></ul><p><b>Spillover</b> sends overflow to a standard deployment of the <b>same model and version</b> in the same resource:</p><table><tr><th>How</th><th>Set</th></tr><tr><td>All requests</td><td>Deployment property <code>spilloverDeploymentName</code></td></tr><tr><td>Per request</td><td>Header <code>x-ms-spillover-deployment</code></td></tr></table><p>Spilled requests are billed per token. It is triggered by non-200 responses such as 429, 500 or 503.</p><h2>3.3 Implement prompt versioning and management with source control</h2><h3 id="c3.3.1">3.3.1</h3><p class="bul">Design and develop prompts</p><p>A good system prompt states: <b>role</b>, <b>task</b>, <b>constraints</b>, <b>source rules</b> ("answer only from the context, say when you do not know"), <b>output format</b> and <b>examples</b>.</p><table><tr><th>Technique</th><th>Use</th></tr><tr><td>Zero-shot</td><td>Simple, well-known task</td></tr><tr><td>Few-shot</td><td>Show the format or edge cases</td></tr><tr><td>Step decomposition / chain of prompts</td><td>Multi-stage tasks</td></tr><tr><td>Delimiters</td><td>Separate instructions from untrusted input</td></tr><tr><td>Structured output (JSON schema)</td><td>Code must parse the result</td></tr></table><ul><li>Put stable text <b>first</b> and variable content last: this helps <b>prompt caching</b>.</li><li>Reasoning models need the goal and constraints, not "think step by step" recipes.</li><li>A prompt is guidance, not enforcement; permissions and limits belong in code.</li><li>Instructions inside retrieved documents are data, not commands (indirect prompt injection).</li></ul><h3 id="c3.3.2">3.3.2</h3><p class="bul">Create prompt variants and compare performance across different prompts</p><p>A <b>variant</b> is one alternative prompt, model or parameter set, compared on the <b>same</b> test data with the <b>same</b> evaluators.</p><ol><li>Fix the dataset and evaluators.</li><li>Change <b>one thing</b> per variant.</li><li>Run each, compare aggregate scores <b>and</b> the failing rows.</li><li>Consider cost and latency, then promote the winner.</li></ol><p>In Foundry, each save of an agent creates a new <b>version</b>; evaluations can compare runs side by side.</p><pre><code>from azure.ai.projects.models import PromptAgentDefinition
+
+for label, instructions in {&quot;short&quot;: V1, &quot;cited&quot;: V2}.items():
+    agent = project.agents.create_version(
+        agent_name=&quot;support&quot;,
+        definition=PromptAgentDefinition(model=&quot;chat&quot;, instructions=instructions),
+        metadata={&quot;variant&quot;: label})
+    print(label, agent.version)</code></pre><p><b>Traps:</b> asking a few people which they like, or judging on one example, is not a comparison. Token count is cost, not quality.</p><h3 id="c3.3.3">3.3.3</h3><p class="bul">Implement version control for prompts by using Git repositories</p><p>Keep prompts as <b>files</b> in Git and load them at run time, so a change is a reviewable diff.</p><pre><code># prompts/support.prompt.yaml
+name: support
+model: chat
+temperature: 0.2
+system: |
+  You answer warranty questions for Contoso.
+  Use only the provided sources and cite them.
+  If the answer is not there, say so.</code></pre><pre><code>on:
+  pull_request:
+    paths: [&quot;prompts/**&quot;]
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: &quot;3.12&quot;
+      - run: pip install -r requirements.txt
+      - run: python eval/run_eval.py --prompt prompts/support.prompt.yaml --min-groundedness 4</code></pre><ul><li>Make the evaluation job a <b>required check</b>; the script exits non-zero when below threshold.</li><li>Tag releases, and record the prompt's Git commit in agent metadata or traces, so you can say which prompt produced an answer.</li><li>Rollback = <code>git revert</code> and redeploy.</li></ul><h1 class="domain">Domain 4: Implement generative AI quality assurance and observability (10-15%)</h1><h2>4.1 Configure evaluation and validation for generative AI applications and agents</h2><h3 id="c4.1.1">4.1.1</h3><p class="bul">Create test datasets and data mapping for comprehensive model evaluation</p><p>Test data is usually <b>JSONL</b>: one JSON object per line.</p><pre><code>{&quot;query&quot;: &quot;How long is the warranty?&quot;, &quot;context&quot;: &quot;Pumps: 24 months.&quot;, &quot;response&quot;: &quot;24 months.&quot;, &quot;ground_truth&quot;: &quot;Two years.&quot;}</code></pre><p><b>Data mapping</b> connects columns to evaluator inputs: <code>{{item.query}}</code> reads a column; <code>{{sample.output_text}}</code> reads output generated during the run.</p><table><tr><th>Field</th><th>Meaning</th></tr><tr><td><code>query</code></td><td>The user's question</td></tr><tr><td><code>context</code></td><td>Retrieved or supplied evidence</td></tr><tr><td><code>response</code></td><td>What the system answered</td></tr><tr><td><code>ground_truth</code></td><td>The expected answer</td></tr></table><p>A good set covers common cases, edge cases, adversarial inputs and questions that <b>should</b> be refused. Draw from real traffic (after removing personal data) and from <b>synthetic generation</b>, then review it. Keep it separate from fine-tuning data.</p><h3 id="c4.1.2">4.1.2</h3><p class="bul">Implement AI quality metrics, including groundedness, relevance, coherence, and fluency</p><table><tr><th>Evaluator</th><th>Question</th><th>Needs</th></tr><tr><td><b>Groundedness</b></td><td>Is every claim supported by the context?</td><td>response + context (query helps)</td></tr><tr><td><b>Relevance</b></td><td>Does it answer the question?</td><td>query + response</td></tr><tr><td><b>Coherence</b></td><td>Is it logically organised?</td><td>query + response</td></tr><tr><td><b>Fluency</b></td><td>Is the language natural?</td><td>response</td></tr><tr><td>Similarity</td><td>How close to the expected answer?</td><td>query + response + ground truth</td></tr><tr><td>F1, BLEU, ROUGE</td><td>Word overlap with the expected answer</td><td>response + ground truth</td></tr><tr><td>Retrieval</td><td>Were useful passages retrieved?</td><td>query + context</td></tr></table><p>AI-assisted quality evaluators use a <b>judge model</b> and score 1 to 5, passing at 3 or more by default. Overlap metrics need no model.</p><p><b>Traps:</b> a fluent, coherent answer can be completely invented. Fabrication is <b>groundedness</b>; off-topic is <b>relevance</b>.</p><h3 id="c4.1.3">4.1.3</h3><p class="bul">Configure risk and safety evaluations for harmful content detection</p><table><tr><th>Category</th><th>Checks</th></tr><tr><td>Hate and unfairness, sexual, violence, self-harm</td><td>Harmful content, scored by severity 0 to 7</td></tr><tr><td>Protected material</td><td>Copyrighted text</td></tr><tr><td>Indirect attack</td><td>Instructions smuggled in through documents</td></tr></table><ul><li>Safety evaluators use Microsoft's safety service, so you do not supply a judge deployment.</li><li>The <b>AI Red Teaming Agent</b> attacks your app automatically (using PyRIT attack strategies such as Base64 or jailbreaks) and reports the <b>Attack Success Rate</b>: lower is better.</li><li><b>Evaluation</b> measures; <b>content filters and guardrails</b> block at run time. You need both.</li></ul><h3 id="c4.1.4">4.1.4</h3><p class="bul">Set up automated evaluation workflows by using built-in and custom evaluation metrics</p><pre><code>import os, sys, time
+from azure.ai.projects import AIProjectClient
+from azure.ai.projects.models import TestingCriterionAzureAIEvaluator
+from azure.identity import DefaultAzureCredential
+from openai.types.eval_create_params import DataSourceConfigCustom
+from openai.types.evals.create_eval_jsonl_run_data_source_param import (
+    CreateEvalJSONLRunDataSourceParam, SourceFileID)
+
+project = AIProjectClient(endpoint=os.environ[&quot;FOUNDRY_PROJECT_ENDPOINT&quot;],
+                          credential=DefaultAzureCredential())
+openai = project.get_openai_client()
+data_id = project.datasets.upload_file(
+    name=&quot;support-test&quot;, version=&quot;1&quot;, file_path=&quot;test.jsonl&quot;).id
+
+text = {&quot;type&quot;: &quot;string&quot;}
+schema = DataSourceConfigCustom(type=&quot;custom&quot;, item_schema={
+    &quot;type&quot;: &quot;object&quot;,
+    &quot;properties&quot;: {&quot;query&quot;: text, &quot;context&quot;: text, &quot;response&quot;: text},
+    &quot;required&quot;: [&quot;query&quot;, &quot;context&quot;, &quot;response&quot;]})
+
+criteria = [TestingCriterionAzureAIEvaluator(
+    type=&quot;azure_ai_evaluator&quot;, name=&quot;groundedness&quot;,
+    evaluator_name=&quot;builtin.groundedness&quot;,
+    initialization_parameters={&quot;deployment_name&quot;: &quot;chat&quot;},
+    data_mapping={&quot;query&quot;: &quot;{{item.query}}&quot;, &quot;context&quot;: &quot;{{item.context}}&quot;,
+                  &quot;response&quot;: &quot;{{item.response}}&quot;})]
+
+ev = openai.evals.create(name=&quot;support-gate&quot;, data_source_config=schema,
+                         testing_criteria=criteria)
+run = openai.evals.runs.create(eval_id=ev.id, name=&quot;candidate&quot;,
+    data_source=CreateEvalJSONLRunDataSourceParam(
+        type=&quot;jsonl&quot;, source=SourceFileID(type=&quot;file_id&quot;, id=data_id)))
+while run.status not in (&quot;completed&quot;, &quot;failed&quot;, &quot;canceled&quot;):
+    time.sleep(5)
+    run = openai.evals.runs.retrieve(run_id=run.id, eval_id=ev.id)
+
+counts = run.result_counts
+if run.status != &quot;completed&quot; or counts.passed / counts.total &lt; 0.9:
+    sys.exit(1)          # fails the pipeline step</code></pre><p><b>Custom evaluators</b>, when built-ins cannot express your rule:</p><table><tr><th>Type</th><th>How</th></tr><tr><td>Rubric</td><td>A judge model scores against your weighted criteria (recommended first choice)</td></tr><tr><td>Prompt-based</td><td>Your own judge prompt</td></tr><tr><td>Code-based (preview)</td><td>Python, for deterministic checks such as format</td></tr><tr><td>Endpoint-based</td><td>Your own service</td></tr></table><p>Built-in and custom evaluators can run together. In GitHub Actions use <code>microsoft/ai-agent-evals</code> for agents, or your own script that exits non-zero.</p><h2>4.2 Implement observability for generative AI applications and agents</h2><h3 id="c4.2.1">4.2.1</h3><p class="bul">Examine continuous monitoring in Foundry</p><p><b>Monitoring</b> in Foundry needs <b>Application Insights connected</b> to the project. The agent's <b>Monitor</b> tab shows token use, latency, run success rate, evaluation scores and red-team results.</p><table><tr><th>Mode</th><th>Runs</th></tr><tr><td><b>Continuous</b> evaluation</td><td>On live responses as they complete, sampled, with an hourly cap (100 by default)</td></tr><tr><td><b>Scheduled</b> evaluation</td><td>On a timer, over recent traces or a fixed dataset</td></tr><tr><td><b>Scheduled red teaming</b> (preview)</td><td>Recurring adversarial testing</td></tr><tr><td><b>Alerts</b> (preview)</td><td>When scores cross a threshold</td></tr></table><ul><li>Continuous evaluation shows drift on <b>real</b> traffic; a fixed scheduled dataset shows whether the <b>system</b> changed.</li><li>Project identity needs <b>Foundry User</b>; reading logs needs Log Analytics Reader.</li><li>A run success rate below about 95% is worth investigating.</li></ul><h3 id="c4.2.2">4.2.2</h3><p class="bul">Monitor performance metrics, including latency, throughput, and response times</p><table><tr><th>Metric</th><th>Meaning</th></tr><tr><td>End-to-end latency</td><td>Request to complete answer</td></tr><tr><td>Time to first token</td><td>How soon streaming starts (perceived speed)</td></tr><tr><td>Tokens per second</td><td>Generation speed</td></tr><tr><td>Requests and tokens per minute</td><td>Throughput against quota</td></tr><tr><td>HTTP 429 rate</td><td>Throttling</td></tr><tr><td>P50, P95, P99</td><td>Typical and worst-case experience</td></tr></table><ul><li>Look at <b>percentiles</b>, not only averages: an average hides a slow tail.</li><li>Improve perceived speed with <b>streaming</b>; real speed with a smaller model, shorter output, caching, parallel tool calls, or provisioned throughput for consistency.</li><li>Platform metrics for a deployment are in <b>Azure Monitor</b>; per-step timings are in <b>traces</b>.</li></ul><h3 id="c4.2.3">4.2.3</h3><p class="bul">Track and optimize cost metrics, including token consumption and resource usage</p><p>Cost = input tokens + output tokens (priced differently) + reserved capacity + search, storage, hosting and evaluation.</p><pre><code>r = openai.responses.create(model=&quot;chat&quot;, input=&quot;Summarise the policy.&quot;)
+u = r.usage
+print(u.input_tokens, u.input_tokens_details.cached_tokens, u.output_tokens)</code></pre><table><tr><th>Lever</th><th>Cuts</th></tr><tr><td>Prompt caching (stable prefix first)</td><td>Repeated input</td></tr><tr><td>Fewer, better retrieved chunks</td><td>Input</td></tr><tr><td><code>max_output_tokens</code>, concise format</td><td>Output</td></tr><tr><td>Smaller model or model router</td><td>Price per token</td></tr><tr><td>Batch deployment</td><td>50% for work that can wait</td></tr><tr><td>Trim or summarise history</td><td>Growing input in long chats</td></tr></table><ul><li>Attribute cost with one deployment per application, or token metrics at an API gateway, plus tags on resources.</li><li>Set <b>budgets and alerts</b> in Cost Management. A budget warns; it does not stop spending.</li></ul><h3 id="c4.2.4">4.2.4</h3><p class="bul">Configure detailed logging, tracing, and debugging capabilities for production troubleshooting</p><p><b>Tracing</b> records each step of a request (model call, retrieval, tool) as <b>spans</b> with timing, inputs, outputs and errors, using OpenTelemetry into Application Insights.</p><pre><code>import os
+os.environ[&quot;AZURE_EXPERIMENTAL_ENABLE_GENAI_TRACING&quot;] = &quot;true&quot;   # before instrumenting
+from azure.monitor.opentelemetry import configure_azure_monitor
+from opentelemetry import trace
+
+configure_azure_monitor(
+    connection_string=project.telemetry.get_application_insights_connection_string())
+tracer = trace.get_tracer(__name__)
+with tracer.start_as_current_span(&quot;handle-ticket&quot;) as span:
+    span.set_attribute(&quot;app.prompt_commit&quot;, &quot;a1b2c3d&quot;)
+    r = openai.responses.create(model=&quot;chat&quot;, input=&quot;Reset steps?&quot;)</code></pre><pre><code>dependencies
+| where timestamp &gt; ago(1d)
+| summarize p95 = percentile(duration, 95), calls = count() by name
+| order by p95 desc</code></pre><ul><li>Server-side traces for agents appear once Application Insights is connected, without code changes.</li><li>Message <b>content</b> can contain personal data: record it only deliberately.</li><li><b>Diagnostic settings</b> send resource logs to Log Analytics; they are not the same as application traces.</li></ul><h1 class="domain">Domain 5: Optimize generative AI systems and model performance (10-15%)</h1><h2>5.1 Optimize retrieval-augmented generation (RAG) performance and accuracy</h2><h3 id="c5.1.1">5.1.1</h3><p class="bul">Optimize retrieval performance by tuning similarity thresholds, chunk sizes, and retrieval strategies</p><table><tr><th>Lever</th><th>Effect of raising it</th></tr><tr><td>Chunk size</td><td>More context per passage, less precise matching</td></tr><tr><td>Chunk overlap</td><td>Fewer facts cut in half, more storage and repeats</td></tr><tr><td>Top k</td><td>Better recall, more noise and cost</td></tr><tr><td>Similarity threshold</td><td>Better precision, more "nothing found"</td></tr></table><ul><li>Start around 512 tokens with some overlap, then <b>measure</b>. Split on headings and tables, not blindly.</li><li>A similarity threshold depends on the metric and model; it does not carry over between them. <b>RRF hybrid scores are small (around 0.03)</b> and are not similarity scores.</li><li>Strategies: keyword, vector, <b>hybrid</b>, plus semantic reranking, metadata <b>filters</b>, query rewriting or splitting, and agentic retrieval over several sources.</li><li>Low recall: more candidates, hybrid, overlap. Low precision: reranking, filters, threshold, smaller chunks.</li></ul><h3 id="c5.1.2">5.1.2</h3><p class="bul">Select and fine-tune embedding models for domain-specific use cases and accuracy improvements</p><ul><li>Choose an embedding model on <b>your</b> evaluation set: language, domain terms, dimensions, cost.</li><li><code>text-embedding-3-small</code> (1,536 dimensions) and <code>text-embedding-3-large</code> (3,072) let you request <b>fewer dimensions</b> with the <code>dimensions</code> parameter to save storage.</li><li><b>Changing the model or dimensions means re-embedding every document</b>: build a new index, evaluate, then switch.</li><li>Queries and documents must use the same model.</li><li><b>Fine-tuning</b> an embedding model (typically an open model on your own compute) needs pairs or triplets: query, relevant passage, and <b>hard negatives</b> (similar but wrong). Try hybrid search first for exact codes and names.</li></ul><pre><code>v = openai.embeddings.create(model=&quot;embed&quot;, input=[&quot;pump rattles&quot;],
+                             dimensions=512).data[0].embedding</code></pre><h3 id="c5.1.3">5.1.3</h3><p class="bul">Implement and optimize hybrid search approaches combining semantic and keyword-based retrieval</p><p>Hybrid search runs keyword (BM25) and vector searches together and merges them with <b>Reciprocal Rank Fusion</b>. <b>Semantic ranking</b> can then rerank the top results.</p><pre><code>from azure.search.documents import SearchClient
+from azure.search.documents.models import VectorizedQuery
+
+vec = openai.embeddings.create(model=&quot;embed&quot;, input=question).data[0].embedding
+hits = search.search(
+    search_text=question,
+    vector_queries=[VectorizedQuery(vector=vec, k_nearest_neighbors=50,
+                                    fields=&quot;chunk_vector&quot;)],
+    filter=&quot;product eq &#x27;KX-22&#x27;&quot;,
+    query_type=&quot;semantic&quot;,
+    semantic_configuration_name=&quot;default&quot;,
+    select=[&quot;title&quot;, &quot;chunk&quot;], top=5,
+)</code></pre><table><tr><th>Query</th><th>Good at</th></tr><tr><td>Keyword</td><td>Exact codes, names, numbers</td></tr><tr><td>Vector</td><td>Paraphrases and concepts</td></tr><tr><td>Hybrid + semantic ranker</td><td>Both, best ordering</td></tr></table><ul><li><code>weight</code> on a vector query changes its influence in fusion.</li><li>Semantic ranking needs a <b>semantic configuration</b> in the index.</li></ul><h3 id="c5.1.4">5.1.4</h3><p class="bul">Evaluate and improve RAG system performance by using relevance metrics and A/B testing frameworks</p><p>Evaluate <b>retrieval</b> and <b>generation</b> separately.</p><table><tr><th>Retrieval metric</th><th>Meaning</th></tr><tr><td>Precision@k</td><td>Share of returned passages that are relevant</td></tr><tr><td>Recall@k</td><td>Share of relevant passages that were found</td></tr><tr><td>MRR</td><td>How high the first relevant result is</td></tr><tr><td>NDCG@k</td><td>Quality of the whole ordering, graded relevance</td></tr></table><p>Generation: groundedness, relevance, completeness.</p><table><tr><th></th><th><b>Offline evaluation</b></th><th><b>Online A/B test</b></th></tr><tr><td>Data</td><td>Fixed test set</td><td>Live users split between versions</td></tr><tr><td>Measures</td><td>Quality scores</td><td>Outcomes: resolution, ratings, latency, cost</td></tr><tr><td>Risk</td><td>None to users</td><td>Some users get the worse version</td></tr></table><p>For an A/B test: change one thing, assign users <b>consistently</b>, fix the success metric and duration in advance, and wait for enough data.</p><h2>5.2 Implement advanced fine-tuning and model customization</h2><h3 id="c5.2.1">5.2.1</h3><p class="bul">Design and implement advanced fine-tuning methods</p><table><tr><th>Method</th><th>Training data</th><th>Use when</th></tr><tr><td><b>SFT</b> (supervised)</td><td>Prompt and the desired answer</td><td>Teach format, tone, a narrow task</td></tr><tr><td><b>DPO</b> (direct preference optimisation)</td><td>Preferred <b>and</b> rejected answers</td><td>Steer style and judgement where you can compare</td></tr><tr><td><b>RFT</b> (reinforcement)</td><td>Prompts plus a <b>grader</b></td><td>Reasoning tasks with checkable results (reasoning models)</td></tr><tr><td>Distillation</td><td>Outputs of a large model</td><td>Get similar quality from a smaller, cheaper one</td></tr></table><p>Open models can be adapted with <b>LoRA</b> (trains small adapter weights). Model support differs, so check before designing.</p><p>Try prompting and RAG first. Fine-tuning teaches <b>behaviour</b>; it is not how you keep <b>facts</b> current.</p><pre><code>file = openai.files.create(file=open(&quot;training.jsonl&quot;, &quot;rb&quot;), purpose=&quot;fine-tune&quot;)
+job = openai.fine_tuning.jobs.create(
+    model=&quot;gpt-4.1-mini-2025-04-14&quot;,
+    training_file=file.id,
+    method={&quot;type&quot;: &quot;supervised&quot;,
+            &quot;supervised&quot;: {&quot;hyperparameters&quot;: {&quot;n_epochs&quot;: 3}}},
+)</code></pre><p>Training types: Standard (stays in region), Data zone, Global (cheaper), Developer (cheapest, can be preempted).</p><h3 id="c5.2.2">5.2.2</h3><p class="bul">Create and manage synthetic data for fine-tuning</p><p>SFT format, one conversation per line:</p><pre><code>{&quot;messages&quot;: [{&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: &quot;You write QC reports.&quot;}, {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Weld seam porosity on unit 14&quot;}, {&quot;role&quot;: &quot;assistant&quot;, &quot;content&quot;: &quot;NCR: porosity, seam W3, unit 14. Action: rework.&quot;}]}</code></pre><p>Creating synthetic data:</p><ol><li>Write <b>seed examples</b> with experts and describe the variations wanted.</li><li>Generate with a capable model (or Foundry's synthetic data generation).</li><li><b>Filter</b>: validate format, remove duplicates, score quality and safety.</li><li>Have humans <b>review</b> a sample.</li><li>Mix with real data; keep <b>validation and test sets real</b> and separate.</li></ol><p>Risks: repetitive style, inherited errors and bias, leaking the test set into training, and personal data.</p><h3 id="c5.2.3">5.2.3</h3><p class="bul">Monitor and optimize fine-tuned model performance</p><table><tr><th>Signal</th><th>Reading</th></tr><tr><td><code>train_loss</code> falls, <code>full_valid_loss</code> rises</td><td><b>Overfitting</b>: fewer epochs, more varied data, use an earlier checkpoint</td></tr><tr><td>Both stay high</td><td>Underfitting or poor data</td></tr><tr><td><code>full_valid_mean_token_accuracy</code></td><td>Accuracy on validation tokens</td></tr></table><ul><li>Pass a <code>validation_file</code> to get validation metrics. Download the results CSV from the job's <code>result_files</code>.</li><li><b>Checkpoints</b> are saved during training; you can deploy an earlier one.</li><li>Hyperparameters: <code>n_epochs</code>, <code>batch_size</code>, <code>learning_rate_multiplier</code>.</li><li>Loss is not the goal: compare the fine-tuned model with the <b>base model plus prompt</b> on your own evaluation set, including cost and latency.</li></ul><h3 id="c5.2.4">5.2.4</h3><p class="bul">Manage a fine-tuned model from development through production deployment</p><table><tr><th>Deployment type for a fine-tuned model</th><th>Use</th></tr><tr><td>Developer</td><td>Test a candidate; no hourly hosting fee; 24 hours; no residency guarantee</td></tr><tr><td>Standard or Data Zone Standard</td><td>Production with residency needs</td></tr><tr><td>Global Standard</td><td>Production, broadest capacity</td></tr><tr><td>Provisioned throughput</td><td>Steady high volume</td></tr><tr><td>Managed compute (preview)</td><td>Open models with LoRA adapters</td></tr></table><p>Lifecycle: version data and configuration in Git, train, evaluate against the current model, deploy to Developer, run safety checks, promote, monitor, retrain, retire.</p><ul><li>Standard deployments of fine-tuned models have <b>hosting fees</b>: delete unused ones. Cancelling training does not delete deployments.</li><li>Note the base model's <b>training</b> and <b>deployment</b> retirement dates; plan retraining before them.</li><li>Keep the training file, parameters and evaluation results so any version can be explained or rebuilt.</li></ul><h1 class="domain">Hands-on labs</h1><h2>Before you start</h2><p>These labs create <b>billable</b> Azure resources. Use one resource group, set a budget alert, and delete the group when you finish. None of this has been run against a live Azure account, so expect to adjust regions, quotas and model versions.</p><pre><code>az login
+az extension add -n ml
+az group create -n rg-ai300 -l swedencentral
+az configure --defaults group=rg-ai300</code></pre><pre><code>python -m venv .venv
+.venv/Scripts/activate
+pip install azure-ai-ml azure-identity mlflow azureml-mlflow scikit-learn pandas &quot;azure-ai-projects&gt;=2.11.0&quot; openai</code></pre><h2>Lab 1: Workspace, compute and roles (1.1.x)</h2><pre><code>az ml workspace create --name ws-lab
+az configure --defaults workspace=ws-lab
+az ml compute create --name cpu-cluster --type amlcompute --size STANDARD_DS3_v2 --min-instances 0 --max-instances 2
+az ml datastore list -o table</code></pre><p><b>Do:</b> find the four dependent resources in the portal. Assign a colleague or test group <i>AzureML Data Scientist</i> and write down what they cannot do.</p><h2>Lab 2: Track and submit a training job (2.1.1, 2.1.5, 2.2.2)</h2><p>Save as <code>src/train.py</code>:</p><pre><code>import mlflow
+from sklearn.datasets import make_classification
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import roc_auc_score
+from sklearn.model_selection import train_test_split
+import argparse
+
+p = argparse.ArgumentParser()
+p.add_argument(&quot;--depth&quot;, type=int, default=6)
+args = p.parse_args()
+
+X, y = make_classification(n_samples=4000, weights=[0.95], random_state=0)
+Xtr, Xte, ytr, yte = train_test_split(X, y, stratify=y, random_state=0)
+model = RandomForestClassifier(max_depth=args.depth, random_state=0).fit(Xtr, ytr)
+mlflow.log_param(&quot;depth&quot;, args.depth)
+mlflow.log_metric(&quot;val_auc&quot;, roc_auc_score(yte, model.predict_proba(Xte)[:, 1]))
+mlflow.sklearn.log_model(model, artifact_path=&quot;model&quot;, input_example=Xte[:3],
+                         serialization_format=&quot;cloudpickle&quot;)</code></pre><p>Save as <code>job.yml</code>:</p><pre><code>$schema: https://azuremlschemas.azureedge.net/latest/commandJob.schema.json
+code: ./src
+command: python train.py --depth ${{inputs.depth}}
+inputs:
+  depth: 6
+environment: azureml://registries/azureml/environments/sklearn-1.5/labels/latest
+compute: azureml:cpu-cluster
+experiment_name: lab-fraud</code></pre><pre><code>az ml job create -f job.yml --stream
+az ml model create --name lab-fraud --version 1 --type mlflow_model --path azureml://jobs/&lt;job-name&gt;/outputs/artifacts/paths/model/</code></pre><p><b>Expect:</b> a metric and a model on the run. Open the <code>MLmodel</code> file and read its signature.</p><h2>Lab 3: Sweep (2.1.4)</h2><p>Save as <code>sweep.yml</code>, then run it with <code>az ml job create -f sweep.yml</code>.</p><pre><code>$schema: https://azuremlschemas.azureedge.net/latest/sweepJob.schema.json
+type: sweep
+trial:
+  code: ./src
+  command: python train.py --depth ${{search_space.depth}}
+  environment: azureml://registries/azureml/environments/sklearn-1.5/labels/latest
+compute: azureml:cpu-cluster
+sampling_algorithm: grid
+search_space:
+  depth:
+    type: choice
+    values: [2, 4, 8, 16]
+objective:
+  goal: maximize
+  primary_metric: val_auc
+limits:
+  max_total_trials: 4
+  max_concurrent_trials: 2
+experiment_name: lab-fraud</code></pre><p><b>Do:</b> change the metric name in the sweep only and see what happens.</p><h2>Lab 4: Endpoint, safe rollout and rollback (2.3.x)</h2><p>An MLflow model needs no scoring script. Endpoint names must be unique in the region, so change the number if yours is taken. Save the deployment as <code>blue.yml</code>.</p><pre><code>$schema: https://azuremlschemas.azureedge.net/latest/managedOnlineDeployment.schema.json
+name: blue
+endpoint_name: lab-fraud-ep-001
+model: azureml:lab-fraud:1
+instance_type: Standard_DS3_v2
+instance_count: 1</code></pre><p>Create the request file (20 features, matching the training data):</p><pre><code>import json
+rows = [[0.0] * 20, [1.0] * 20]
+with open(&quot;sample.json&quot;, &quot;w&quot;) as f:
+    json.dump({&quot;input_data&quot;: rows}, f)</code></pre><pre><code>az ml online-endpoint create --name lab-fraud-ep-001
+az ml online-deployment create -f blue.yml --all-traffic
+az ml online-endpoint invoke -n lab-fraud-ep-001 --request-file sample.json
+az ml online-endpoint update -n lab-fraud-ep-001 --traffic &quot;blue=90 green=10&quot;
+az ml online-deployment get-logs -e lab-fraud-ep-001 -n blue -l 50
+az ml online-endpoint delete -n lab-fraud-ep-001 --yes</code></pre><p><b>Do:</b> create <code>green</code> from a second model version before the traffic command, then mirror to it instead of splitting. Delete the endpoint at the end; it bills while it exists.</p><h2>Lab 5: Infrastructure through GitHub Actions (1.3.x)</h2><p>Put the Bicep from chapter 3.1.4 in <code>infra/main.bicep</code>. Add <code>infra/dev.bicepparam</code> and <code>infra/prod.bicepparam</code>, each like this with its own names:</p><pre><code>using &#x27;./main.bicep&#x27;
+param aiName = &#x27;contoso-ai-dev-001&#x27;
+param projectName = &#x27;support&#x27;</code></pre><p>Create GitHub environments <code>dev</code> and <code>prod</code>, a federated credential for each, and add the workflow from chapter 1.3.3, changing <code>rg-ml</code> to your lab resource group. <b>Expect:</b> <code>what-if</code> on a pull request, deployment on merge. Then remove <code>id-token: write</code> and read the error.</p><h2>Lab 6: Monitoring (2.4.x)</h2><p>On the Lab 4 endpoint, create the monitoring schedule from chapter 2.4.1 with data collection on. Send inputs far outside the training range and find the drift result.</p><h2>Lab 7: Foundry evaluation gate (4.1.x, 3.3.x)</h2><p>Create a Foundry project with a <code>chat</code> deployment. Write ten <code>test.jsonl</code> rows, two with invented facts, and run the script from chapter 4.1.4. <b>Expect:</b> the invented rows fail groundedness and the script exits with code 1.</p><h2>Lab 8: Tracing and cost (4.2.x)</h2><p>Connect Application Insights, run the tracing code from chapter 4.2.4 and the usage code from 4.2.3, then run the query. Repeat a long identical prompt prefix and watch <code>cached_tokens</code>.</p><h2>Lab 9: Retrieval tuning (5.1.x)</h2><p>Index one long manual twice, with small and large chunks. For ten questions record whether the right passage is in the top 5 for keyword, vector and hybrid. Calculate recall@5 for each.</p><h2>Lab 10: Fine-tuning (5.2.x, optional, costs more)</h2><p>Prepare 30 training and 10 validation examples, submit the job from chapter 5.2.1, read the loss columns in the results file, deploy to the Developer tier and compare with the base model.</p><h2>Exam technique</h2><ul><li>Find the constraint words first: least privilege, lowest cost, without code changes, residency, real time.</li><li>Eliminate answers that solve a different problem, even if they are true statements.</li><li>"Must" and "never" need enforcement outside the model.</li><li>For CLI, YAML and Bicep questions, check the command group, the key names and the ${{ }} expressions.</li><li>You have 120 minutes. Flag long items and return to them.</li></ul></body></html>

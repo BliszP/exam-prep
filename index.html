@@ -8,11 +8,11 @@
 :root {
   --blue: #0078d4; --blue-dark: #005a9e; --border: #e1dfdd;
   --text: #201f1e; --text-light: #605e5c; --card-bg: #ffffff; --page-bg: #faf9f8;
-  --chip-bg: #eff6fc; --chip-fg: #005a9e; --beta-bg:#fff4ce; --beta-fg:#8a5300;
+  --chip-bg: #eff6fc; --chip-fg: #005a9e; --link:#0067b8;
 }
 @media (prefers-color-scheme: dark) {
   :root { --border:#3b3a39; --text:#f3f2f1; --text-light:#c8c6c4; --card-bg:#252423; --page-bg:#1b1a19;
-          --chip-bg:#0b3a5c; --chip-fg:#9ecbf0; --beta-bg:#4a3a10; --beta-fg:#ffd98a; }
+          --chip-bg:#0b3a5c; --chip-fg:#9ecbf0; --link:#6cb8f0; }
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust:100%; }
@@ -24,78 +24,75 @@ header p { margin:0; opacity:0.93; font-size:0.93em; line-height:1.45; }
 .wrap { max-width:760px; margin:0 auto; padding:22px 16px 56px; }
 .intro { color:var(--text-light); font-size:0.9em; line-height:1.55; margin:0 0 20px; }
 .grid { display:grid; gap:14px; }
-a.card { display:block; text-decoration:none; color:inherit; background:var(--card-bg);
-  border:1px solid var(--border); border-radius:12px; padding:18px 20px;
-  transition:border-color .12s, transform .12s, box-shadow .12s; }
-a.card:hover, a.card:focus { border-color:var(--blue); transform:translateY(-2px);
-  box-shadow:0 4px 14px rgba(0,120,212,0.15); outline:none; }
+.card { background:var(--card-bg);
+  border:1px solid var(--border); border-radius:12px; padding:18px 20px; }
 .chiprow { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
 .code { font-size:0.72em; font-weight:700; letter-spacing:0.04em; text-transform:uppercase;
   background:var(--chip-bg); color:var(--chip-fg); padding:4px 10px; border-radius:12px; }
-.beta { font-size:0.66em; font-weight:700; letter-spacing:0.04em; text-transform:uppercase;
-  background:var(--beta-bg); color:var(--beta-fg); padding:4px 9px; border-radius:12px; }
 .title { font-size:1.1em; font-weight:600; line-height:1.35; margin:0 0 6px; }
 .meta { font-size:0.83em; color:var(--text-light); }
-.go { font-size:0.85em; color:var(--blue); font-weight:600; margin-top:9px; }
-.go::after { content:" \2192"; }
+.links { display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:11px; font-size:.88em; }
+.links a { color:var(--link); font-weight:600; text-decoration:none; }
+.links a:hover, .links a:focus { text-decoration:underline; }
 .note { margin-top:24px; border:1px solid var(--border); background:var(--card-bg);
   border-radius:12px; padding:16px 18px; font-size:0.85em; color:var(--text-light); line-height:1.6; }
+.note a { color:var(--link); }
 .note b { color:var(--text); }
 footer { text-align:center; color:var(--text-light); font-size:0.78em; padding:18px 16px 0; line-height:1.6; }
 @media (max-width:560px) {
   header { padding:20px 16px; }
   header h1 { font-size:1.2em; }
-  a.card { padding:16px 15px; }
+  .card { padding:16px 15px; }
 }
 </style>
 </head>
 <body>
 <header>
   <h1>Azure &amp; AI Governance Exam Prep</h1>
-  <p>Practice questions, diagram references, and a timed review. Tap an exam to begin.</p>
+  <p>Practice questions, diagram references, and a timed review. Pick an exam to begin.</p>
 </header>
 <div class="wrap">
-  <p class="intro">Corrected edition, 26 September 2026. 833 questions across five exams: the four corrected Azure bundles, including the original PDF matching exercises, and the new IAPP AIGP bank. Choices shuffle in practice, with full explanations and aligned printable guides. Use these alongside hands-on work and the current official exam outlines.</p>
+  <p class="intro">1,109 questions across five exams. AI-103 and AI-300 were rebuilt on 29 December 2026 with full study guides, labs and mock exams. AZ-104, AZ-305 and AIGP are the 26 September 2026 edition. Use these alongside hands-on work and the current official exam outlines.</p>
   <div class="grid">
 
-    <a class="card" href="AZ-104_interactive.html">
+    <div class="card">
+      <div class="chiprow"><span class="code">AI-103</span></div>
+      <div class="title">Developing AI Apps and Agents on Azure</div>
+      <div class="meta">295 questions &middot; 5 domains &middot; 2 mock exams &middot; labs</div>
+      <div class="links"><a href="AI-103/AI-103_quiz.html">Start practice</a><a href="AI-103/AI-103_study_guide.html">Study guide</a><a href="AI-103/AI-103_study_guide.pdf">PDF</a></div>
+    </div>
+
+    <div class="card">
+      <div class="chiprow"><span class="code">AI-300</span></div>
+      <div class="title">Operationalizing Machine Learning and Generative AI Solutions</div>
+      <div class="meta">295 questions &middot; 5 domains &middot; 2 mock exams &middot; labs</div>
+      <div class="links"><a href="AI-300/AI-300_quiz.html">Start practice</a><a href="AI-300/AI-300_study_guide.html">Study guide</a><a href="AI-300/AI-300_study_guide.pdf">PDF</a></div>
+    </div>
+
+    <div class="card">
       <div class="chiprow"><span class="code">AZ-104</span></div>
       <div class="title">Microsoft Azure Administrator</div>
       <div class="meta">177 questions &middot; 5 domains &middot; 7 diagrams</div>
-      <div class="go">Start practice</div>
-    </a>
+      <div class="links"><a href="AZ-104/AZ-104_interactive.html">Start practice</a><a href="AZ-104/AZ-104_prep.pdf">Printable guide (PDF)</a></div>
+    </div>
 
-    <a class="card" href="AZ-305_interactive.html">
+    <div class="card">
       <div class="chiprow"><span class="code">AZ-305</span></div>
       <div class="title">Designing Microsoft Azure Infrastructure Solutions</div>
       <div class="meta">166 questions &middot; 4 domains</div>
-      <div class="go">Start practice</div>
-    </a>
+      <div class="links"><a href="AZ-305/AZ-305_interactive.html">Start practice</a><a href="AZ-305/AZ-305_prep.pdf">Printable guide (PDF)</a></div>
+    </div>
 
-    <a class="card" href="AI-103_interactive.html">
-      <div class="chiprow"><span class="code">AI-103</span></div>
-      <div class="title">Developing AI Apps and Agents on Azure</div>
-      <div class="meta">156 questions &middot; 5 domains &middot; 2 diagrams</div>
-      <div class="go">Start practice</div>
-    </a>
-
-    <a class="card" href="AI-300_interactive.html">
-      <div class="chiprow"><span class="code">AI-300</span></div>
-      <div class="title">Operationalizing Machine Learning and Generative AI Solutions</div>
-      <div class="meta">158 questions &middot; 5 domains &middot; 3 diagrams</div>
-      <div class="go">Start practice</div>
-    </a>
-
-    <a class="card" href="AIGP_interactive.html">
+    <div class="card">
       <div class="chiprow"><span class="code">AIGP</span><span class="code">IAPP</span></div>
       <div class="title">AI Governance Professional</div>
       <div class="meta">176 questions &middot; 4 domains &middot; 4 diagrams</div>
-      <div class="go">Start practice</div>
-    </a>
+      <div class="links"><a href="AIGP/AIGP_interactive.html">Start practice</a><a href="AIGP/AIGP_prep.pdf">Printable guide (PDF)</a></div>
+    </div>
 
   </div>
 
-  <div class="note"><b>Revision notes:</b> <a href="CORRECTIONS.md">Corrections and validation</a>. Original files are retained in _backup_2026-09-26.<br>
+  <div class="note"><b>Revision notes:</b> <a href="CORRECTIONS.html">Corrections and validation</a>.<br>
     <b>Before you book.</b> Check the current Microsoft Learn exam outline, or for AIGP the IAPP Body of Knowledge, and exam availability. Pair these questions with hands-on work and an official practice assessment where available. Repeated-bank scores do not predict the certification result.</div>
 
   <footer>Not affiliated with or endorsed by Microsoft or the IAPP. Independent study material.</footer>
